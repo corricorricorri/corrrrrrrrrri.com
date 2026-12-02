@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CAD | Library</title>
-  <meta name="description" content="The CAD Library: books and films to borrow.">
+  <title>CAD House Library</title>
+  <meta name="description" content="The CAD House Library: books and films to borrow.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -68,6 +68,7 @@ button, input, select { font: inherit; color: inherit; }
 .btn { padding: .35rem 1.1rem; border: 1px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; border-radius: 4px; }
 .btn:hover { opacity: .88; }
 #gate-error { margin: .75rem 0 0; min-height: 1.6em; font-size: .875rem; color: var(--muted); }
+#gate .gate-help { margin: 1.5rem 0 0; font-size: .875rem; color: var(--muted); max-width: 44ch; }
 
 /* intro */
 .intro p { margin: 0 0 1rem; }
@@ -173,21 +174,22 @@ dl.meta dd { margin: 0; }
 
   <!-- PASSWORD GATE -->
   <section id="gate">
-    <h1 class="page-title">Library</h1>
+    <h1 class="page-title">CAD House Library</h1>
     <form id="gate-form" autocomplete="off">
-      <p>The CAD Library is in a private preview. Enter the password to continue.</p>
+      <p>The CAD House Library is in a private preview. Enter the password to continue.</p>
       <div class="gate-row">
         <input type="password" id="gate-input" aria-label="Password" required>
         <button class="btn" type="submit">Enter</button>
       </div>
       <p id="gate-error" role="alert"></p>
     </form>
+    <p class="gate-help">Sign up for the newsletter to get the password for early access. You can subscribe at the end of the <a href="/blog/post006.html">latest post</a>.</p>
   </section>
 
   <!-- LIBRARY -->
   <section id="library" hidden>
     <div class="intro">
-      <h1 class="page-title" style="margin-bottom:1rem">Library</h1>
+      <h1 class="page-title" style="margin-bottom:1rem">CAD House Library</h1>
       <p>An ongoing collection of books and films on art, design, photography, architecture, and culture. Borrowing is free.</p>
       <details class="terms">
         <summary>How borrowing works</summary>
@@ -197,8 +199,9 @@ dl.meta dd { margin: 0; }
           <li>Books are lent for 30 days and films for 7 to 14 days.</li>
           <li>Austin pickup and returns are free.</li>
           <li>If you’re outside Austin, you cover postage to receive your item. CAD sends a prepaid return label with it.</li>
+          <li>Borrow one item at a time.</li>
           <li>One renewal is available if nobody else has requested the item.</li>
-          <li>Please handle items with care. Lost or badly damaged items may need to be replaced.</li>
+          <li>Please handle items with care. Lost or badly damaged items are charged at replacement cost.</li>
         </ul>
       </details>
     </div>
@@ -246,6 +249,8 @@ dl.meta dd { margin: 0; }
 ============================================================ */
 var REQUEST_EMAIL = "cadhouselibrary@gmail.com";  // where borrow requests are sent
 var PASSWORD_HASH = "1029866315154194";                  // see "Changing the password" in the notes
+var GATE_ENABLED = true;                                 // set to false at public launch to remove the password gate
+var BORROW_ENDPOINT = "https://script.google.com/macros/s/AKfycbzd1NH1MXl07O6GYb2jeSY9t8daObn3EMCML_YFulYKnC0voBpaOXnw4ml2OdiCKHA9/exec";          // Google Apps Script web app URL (ends in /exec)
 
 /* ============================================================
    CATALOG
@@ -292,26 +297,9 @@ function unlock() {
   gate.hidden = true;
   lib.hidden = false;
   render();
+  loadLiveStatus();
 }
 
-(function initGate() {
-  var ok = false;
-  try { ok = sessionStorage.getItem("cad-library") === PASSWORD_HASH; } catch (e) {}
-  if (ok) { unlock(); return; }
-
-  document.getElementById("gate-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var input = document.getElementById("gate-input");
-    var err = document.getElementById("gate-error");
-    if (cadHash(input.value.trim()) === PASSWORD_HASH) {
-      try { sessionStorage.setItem("cad-library", PASSWORD_HASH); } catch (e2) {}
-      unlock();
-    } else {
-      err.textContent = "That password isn’t right. Check it and try again.";
-      input.select();
-    }
-  });
-})();
 
 /* ============================================================
    LIST
@@ -380,8 +368,9 @@ function render() {
 /* Image helper. An item can have image: "path.jpg" or images: ["a.jpg","b.jpg"].
    With no image it shows an outlined placeholder box. */
 function imagesOf(it) {
-  if (it.images && it.images.length) return it.images;
-  return it.image ? [it.image] : [];
+  var list = (it.images && it.images.length) ? it.images : (it.image ? [it.image] : []);
+  // make every path start from the site root, so covers load wherever this page is served from
+  return list.map(function (p) { return /^(\/|https?:|data:)/.test(p) ? p : "/" + p; });
 }
 function coverHTML(it, i) {
   var imgs = imagesOf(it);
@@ -412,7 +401,7 @@ document.getElementById("only-avail").addEventListener("change", function (e) { 
 document.getElementById("sort").addEventListener("change", function (e) { state.sort = e.target.value; render(); });
 
 /* ============================================================
-   POP-UP + BORROW REQUEST (opens the person's email app)
+   POP-UP + BORROW REQUEST (sends to your Google Sheet; falls back to email)
 ============================================================ */
 var overlay = document.getElementById("overlay");
 var pop = document.getElementById("pop");
@@ -441,15 +430,17 @@ function openItem(no, trigger) {
         (avail
           ? '<form class="request" id="req">' +
               '<div class="fields">' +
-                '<label>Your name<input type="text" id="r-name" required></label>' +
+                '<label>Your name<input type="text" id="r-name" required autocomplete="name"></label>' +
+                '<label>Your email<input type="email" id="r-email" required autocomplete="email"></label>' +
                 '<label>How would you like to get it?' +
                   '<select id="r-how"><option value="pickup">Austin pickup (free)</option><option value="mail">Mail it to me (I pay postage to receive it)</option></select>' +
                 '</label>' +
                 '<label id="r-addr-wrap" hidden>Mailing address (U.S.)<input type="text" id="r-addr"></label>' +
                 '<label class="check"><input type="checkbox" id="r-ok" required><span>I live in the United States and agree to the borrowing terms.</span></label>' +
               '</div>' +
+              '<input type="text" id="r-site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
               '<button class="btn" type="submit">Request to borrow</button>' +
-              '<p class="fine">This opens an email to CAD. Nothing is reserved until you hear back.</p>' +
+              '<p class="fine" id="r-msg" role="status">We’ll email you to confirm. Nothing is reserved until you hear back.</p>' +
             '</form>'
           : '<p class="unavail">This item is on loan right now. Check back soon.</p>') +
       '</div>' +
@@ -486,16 +477,57 @@ function openItem(no, trigger) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       var name = document.getElementById("r-name").value.trim();
+      var email = document.getElementById("r-email").value.trim();
       var mail = how.value === "mail";
       var addr = document.getElementById("r-addr").value.trim();
-      var body = "Hello,\n\nI’d like to borrow:\n" + it.no + ". " + it.title + " (" + it.by + ")\n\n" +
-        "Name: " + name + "\n" +
-        "Delivery: " + (mail ? "Mail" : "Austin pickup") + "\n" +
-        (mail ? "Address: " + addr + "\n" : "") +
-        "\nI live in the United States and agree to the borrowing terms.\n\nThank you!";
-      window.location.href = "mailto:" + REQUEST_EMAIL +
-        "?subject=" + encodeURIComponent("Library request: " + it.title) +
-        "&body=" + encodeURIComponent(body);
+      var msg = document.getElementById("r-msg");
+      var btn = form.querySelector("button[type=submit]");
+
+      function emailFallback() {
+        var body = "Hello,\n\nI’d like to borrow:\n" + it.no + ". " + it.title + " (" + it.by + ")\n\n" +
+          "Name: " + name + "\n" +
+          "Email: " + email + "\n" +
+          "Delivery: " + (mail ? "Mail" : "Austin pickup") + "\n" +
+          (mail ? "Address: " + addr + "\n" : "") +
+          "\nI live in the United States and agree to the borrowing terms.\n\nThank you!";
+        return "mailto:" + REQUEST_EMAIL +
+          "?subject=" + encodeURIComponent("Library request: " + it.title) +
+          "&body=" + encodeURIComponent(body);
+      }
+
+      // No endpoint set yet: keep the old behavior (opens the person's email app).
+      if (!BORROW_ENDPOINT || BORROW_ENDPOINT.indexOf("PASTE") === 0) {
+        window.location.href = emailFallback();
+        return;
+      }
+
+      btn.disabled = true;
+      msg.textContent = "Sending…";
+
+      var params = new URLSearchParams({
+        name: name,
+        email: email,
+        delivery: mail ? "Mail" : "Austin pickup",
+        address: addr,
+        agreed: document.getElementById("r-ok").checked ? "true" : "false",
+        website: document.getElementById("r-site").value,
+        item: it.title
+      });
+
+      fetch(BORROW_ENDPOINT, { method: "POST", body: params })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.ok) {
+            form.innerHTML = '<p class="desc">Request sent. Check your email for a confirmation. Nothing is reserved until you hear back.</p>';
+          } else {
+            msg.textContent = (res && res.error) || "Something went wrong. Please try again.";
+            btn.disabled = false;
+          }
+        })
+        .catch(function () {
+          msg.innerHTML = "We couldn’t send that. You can <a href=\"" + esc(emailFallback()) + "\">email your request instead</a>.";
+          btn.disabled = false;
+        });
     });
   }
 }
@@ -509,6 +541,52 @@ overlay.addEventListener("click", function (e) { if (e.target === overlay) close
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape" && overlay.classList.contains("open")) closeItem();
 });
+
+/* ============================================================
+   LIVE AVAILABILITY
+   Reads the Items tab of your Google Sheet (through the same web app)
+   and overrides each item's status by matching the title.
+   If the endpoint isn't set or can't be reached, the catalog above is used as is.
+============================================================ */
+function loadLiveStatus() {
+  if (!BORROW_ENDPOINT || BORROW_ENDPOINT.indexOf("PASTE") === 0) return;
+  fetch(BORROW_ENDPOINT + "?action=items")
+    .then(function (r) { return r.json(); })
+    .then(function (rows) {
+      if (!Array.isArray(rows)) return;
+      rows.forEach(function (row) {
+        ITEMS.forEach(function (it) {
+          if (it.title === row.title) it.status = row.available ? "available" : "on loan";
+        });
+      });
+      render();
+    })
+    .catch(function () { /* keep the catalog's own statuses */ });
+}
+
+/* ============================================================
+   START: password gate (runs last, after everything above exists)
+============================================================ */
+(function initGate() {
+  if (!GATE_ENABLED) { unlock(); return; }
+
+  var ok = false;
+  try { ok = sessionStorage.getItem("cad-library") === PASSWORD_HASH; } catch (e) {}
+  if (ok) { unlock(); return; }
+
+  document.getElementById("gate-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var input = document.getElementById("gate-input");
+    var err = document.getElementById("gate-error");
+    if (cadHash(input.value.trim()) === PASSWORD_HASH) {
+      try { sessionStorage.setItem("cad-library", PASSWORD_HASH); } catch (e2) {}
+      unlock();
+    } else {
+      err.textContent = "That password isn’t right. Check it and try again.";
+      input.select();
+    }
+  });
+})();
 </script>
 </body>
 </html>

@@ -25,17 +25,17 @@
 
   <article>
 
-    <p class="post-date"><time datetime="2026-11-18">November 18, 2026</time></p>
+    <p class="post-date"><time datetime="2026-12-02">December 2, 2026</time></p>
+
+    <figure class="post-hero">
+      <img src="/images/previews/post006.jpg" alt="Édouard Manet’s painting Le Déjeuner sur l’herbe: a nude woman and two men in dark coats sit on the grass in a forest, with a second woman wading in a stream behind them and a picnic basket of fruit and bread in the foreground" width="900" height="600">
+      <figcaption>Édouard Manet, <em>Le Déjeuner sur l’herbe</em>, 1863</figcaption>
+    </figure>
 
     <h1 class="post-title">006. In Defense of Bad Art</h1>
     <div class="entry-meta post-byline">
       <span class="author">Corri</span>
     </div>
-
-    <figure class="post-header-image">
-      <img src="/images/bad-art.png" width="2418" height="1852" alt="Édouard Manet’s painting Le Déjeuner sur l’herbe: a nude woman and two men in dark coats sit on the grass in a forest, with a second woman wading in a stream behind them and a picnic basket of fruit and bread in the foreground">
-      <figcaption>Édouard Manet, <em>Le Déjeuner sur l’herbe</em>, 1863</figcaption>
-    </figure>
 
     <div class="post-body">
 
@@ -55,6 +55,8 @@
 
       <p>If nothing else, know this: there is no destination. The work is the journey, and the reward for good work is more work. So make it bad.</p>
     </div>
+
+    <div id="signup" data-source="post006"></div>
 
   </article>
 
@@ -77,6 +79,173 @@
   <div>© 2026 CAD | Curatorial practice &amp; design consultancy</div>
   <div class="clock" aria-hidden="true"></div>
 </footer>
+
+<!-- Newsletter signup pop-up (for this post only) -->
+<script>
+(function () {
+  var box = document.getElementById("signup");
+  if (!box) return;
+
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbzd1NH1MXl07O6GYb2jeSY9t8daObn3EMCML_YFulYKnC0voBpaOXnw4ml2OdiCKHA9/exec"; // the same Google Apps Script URL the library page uses
+  if (!ENDPOINT || ENDPOINT.indexOf("PASTE") === 0) return;
+
+  var SOURCE = box.getAttribute("data-source") || window.location.pathname;
+  var INTRO = "Sign up for the newsletter and the library password lands in your inbox when early access opens, before the library opens to everyone.";
+
+  var css =
+    ".signup { margin: 2rem 0 0; }" +
+    ".signup-line { margin: 0; }" +
+    ".signup-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }" +
+    ".signup-link:hover .signup-label { text-decoration: underline; text-underline-offset: .2em; }" +
+    ".signup-arrow { width: 1.1em; height: 1.1em; margin-left: .35em; vertical-align: -.2em; fill: none;" +
+    " stroke: var(--accent, #3333cc); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }" +
+    ".signup-link:focus-visible { outline: 2px solid var(--accent, #3333cc); outline-offset: 3px; }" +
+    ".signup-link[disabled] { color: var(--muted, #6e6e7a); cursor: default; }" +
+    ".signup-btn { font: inherit; padding: .35rem 1.1rem; border: 1px solid var(--accent, #3333cc);" +
+    " background: var(--accent, #3333cc); color: var(--bg, #fff); cursor: pointer; border-radius: 4px; }" +
+    ".signup-btn:hover { opacity: .88; }" +
+    ".signup-btn[disabled] { opacity: .6; cursor: default; }" +
+    ".signup-overlay { position: fixed; inset: 0; background: var(--scrim, rgba(0,0,0,.5)); display: flex;" +
+    " align-items: center; justify-content: center; padding: 1.1rem; z-index: 1000; }" +
+    ".signup-overlay[hidden] { display: none; }" +
+    ".signup-pop { background: var(--bg, #fff); color: var(--text, #000); width: 100%; max-width: 440px;" +
+    " max-height: calc(100vh - 2.2rem); overflow: auto; border: 1px solid var(--text, #000); line-height: 1.7; }" +
+    ".signup-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;" +
+    " padding: 1.1rem 1.25rem .9rem; border-bottom: 1px solid var(--rule, #dcdcf5); }" +
+    ".signup-pop-title { margin: 0; font-size: 1.5rem; line-height: 1.25; text-transform: uppercase; color: var(--accent, #3333cc); }" +
+    ".signup-close { background: none; border: 0; font: inherit; font-size: 1.75rem; line-height: 1; cursor: pointer;" +
+    " padding: 0 .15rem; color: var(--text, #000); }" +
+    ".signup-close:hover { color: var(--accent, #3333cc); }" +
+    ".signup-body { padding: 1rem 1.25rem 1.25rem; }" +
+    ".signup-text { margin: 0 0 1rem; }" +
+    ".signup-fields { display: grid; gap: .75rem; margin-bottom: 1rem; }" +
+    ".signup-fields label { display: grid; gap: .1rem; font-size: .875rem; color: var(--muted, #6e6e7a); line-height: 1.5; }" +
+    ".signup-fields input { padding: .35rem 0; border: 0; border-bottom: 1px solid var(--rule, #dcdcf5);" +
+    " background: transparent; border-radius: 0; color: var(--text, #000); font: inherit; font-size: 1rem;" +
+    " -webkit-appearance: none; appearance: none; }" +
+    ".signup-fields input:focus-visible { outline: none; border-bottom: 2px solid var(--accent, #3333cc); }" +
+    ".signup-fine { margin: .75rem 0 0; font-size: .875rem; line-height: 1.6; color: var(--muted, #6e6e7a); min-height: 1.6em; }";
+  var style = document.createElement("style");
+  style.textContent = css;
+  document.head.appendChild(style);
+
+  box.className = "signup";
+  box.innerHTML =
+    '<p class="signup-line">' +
+      '<button class="signup-open signup-link" type="button" aria-haspopup="dialog">' +
+        '<span class="signup-label">Sign up for the newsletter</span>' +
+        '<svg class="signup-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 5v4a4 4 0 0 1-4 4H4M8 9l-4 4 4 4"/></svg>' +
+      '</button>' +
+    '</p>';
+  var openBtn = box.querySelector(".signup-open");
+
+  var overlay = document.createElement("div");
+  overlay.className = "signup-overlay";
+  overlay.hidden = true;
+  overlay.innerHTML =
+    '<div class="signup-pop" role="dialog" aria-modal="true" aria-labelledby="signup-pop-title">' +
+      '<div class="signup-head">' +
+        '<h2 class="signup-pop-title" id="signup-pop-title">Early access</h2>' +
+        '<button type="button" class="signup-close" aria-label="Close">×</button>' +
+      '</div>' +
+      '<div class="signup-body">' +
+        '<p class="signup-text">' + INTRO + '</p>' +
+        '<form class="signup-form" novalidate>' +
+          '<div class="signup-fields">' +
+            '<label>Your name<input type="text" name="name" autocomplete="name" required></label>' +
+            '<label>Your email<input type="email" name="email" autocomplete="email" required></label>' +
+          '</div>' +
+          '<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">' +
+          '<button class="signup-btn" type="submit">Sign up</button>' +
+          '<p class="signup-fine" role="status"></p>' +
+        '</form>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(overlay);
+
+  var form = overlay.querySelector("form");
+  var msg = overlay.querySelector(".signup-fine");
+  var submitBtn = form.querySelector("button[type=submit]");
+  var nameInput = form.querySelector("input[name=name]");
+  var emailInput = form.querySelector("input[name=email]");
+  var closeBtn = overlay.querySelector(".signup-close");
+
+  function open() {
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    nameInput.focus();
+  }
+
+  function close() {
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+
+  document.addEventListener("keydown", function (e) {
+    if (overlay.hidden) return;
+    if (e.key === "Escape") { close(); return; }
+    if (e.key !== "Tab") return;
+    // keep keyboard focus inside the pop-up
+    var items = Array.prototype.slice.call(
+      overlay.querySelectorAll("button:not([disabled]), input:not([tabindex='-1'])")
+    );
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = nameInput.value.trim();
+    var email = emailInput.value.trim();
+
+    if (!name) { msg.textContent = "Please enter your name."; nameInput.focus(); return; }
+    if (!email || email.indexOf("@") === -1) { msg.textContent = "Please enter a valid email address."; emailInput.focus(); return; }
+
+    submitBtn.disabled = true;
+    msg.textContent = "Sending…";
+
+    var params = new URLSearchParams({
+      action: "subscribe",
+      name: name,
+      email: email,
+      source: SOURCE,
+      website: form.querySelector("input[name=website]").value
+    });
+
+    fetch(ENDPOINT, { method: "POST", body: params })
+      .then(function (r) { return r.json(); })
+      .then(function (res) {
+        if (res && res.ok) {
+          // res.sent is true only once early access is open and the password email went out right now.
+          var thanks = res.sent
+            ? "You’re in. The library password is on its way to your inbox. If you don’t see it in a few minutes, check your spam folder."
+            : "You’re on the list. We’ll email you the library password when early access opens. Keep an eye on your inbox (and your spam folder, just in case).";
+          overlay.querySelector(".signup-body").innerHTML =
+            '<p class="signup-text">' + thanks + '</p>' +
+            '<button class="signup-btn signup-done" type="button">Close</button>';
+          overlay.querySelector(".signup-done").addEventListener("click", close);
+          overlay.querySelector(".signup-done").focus();
+          openBtn.textContent = "You’re subscribed";
+          openBtn.disabled = true;
+        } else {
+          msg.textContent = (res && res.error) || "Something went wrong. Please try again.";
+          submitBtn.disabled = false;
+        }
+      })
+      .catch(function () {
+        msg.textContent = "We couldn’t sign you up just now. Please try again in a moment.";
+        submitBtn.disabled = false;
+      });
+  });
+})();
+</script>
 
 </body>
 </html>
