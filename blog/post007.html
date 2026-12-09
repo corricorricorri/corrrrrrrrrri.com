@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAD | 007. Daria Zvereva, Stop Playing Architecture</title>
+<meta name="description" content="An interview with the architect, curator and researcher Daria Zvereva, conducted over WhatsApp and replayed message by message.">
+<!-- Preview only: delete the next line when you publish. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%3E%3Cpath%20transform%3D%22translate(-.5%20-.5)%22%20fill%3D%22%23C6613F%22%20d%3D%22M2%201.5%2014.2%206.6a.7.7%200%200%201-.06%201.32L9.2%209.4a.7.7%200%200%200-.46.46l-1.5%204.9a.7.7%200%200%201-1.32.05z%22%2F%3E%3C%2Fsvg%3E">
+<style>
+/* ===== Post 007 only: the WhatsApp-style replay. Everything else comes from /style.css. ===== */
+.chat, .chat-key {
+  --wall: #efeae2; --out: #d9fdd3; --in: #ffffff;
+  --c-ink: #111b21; --c-meta: #667781; --c-chrome: #f0f2f5; --c-field: #ffffff; --c-card: #ffffff;
+  --c-border: #d1d7db; --c-tick: #8696a0; --c-read: #53bdeb; --c-link: #027eb5;
+  --c-chip: #ffffff; --c-chip-ink: #54656f; --c-soft: rgba(11, 20, 26, .05);
+  --c-tile: #cdd5da; --c-tile-ink: #2f3f49; --c-shadow: rgba(11, 20, 26, .13); --c-send: #00a884;
+}
+:root[data-theme="dark"] .chat, :root[data-theme="dark"] .chat-key {
+  --wall: #0b141a; --out: #005c4b; --in: #202c33;
+  --c-ink: #e9edef; --c-meta: #8696a0; --c-chrome: #202c33; --c-field: #2a3942; --c-card: #202c33;
+  --c-border: #2a3942; --c-link: #53bdeb; --c-chip: #182229; --c-chip-ink: #8696a0;
+  --c-soft: rgba(0, 0, 0, .22); --c-tile: #2a3942; --c-tile-ink: #aebac1; --c-shadow: rgba(0, 0, 0, .35);
+}
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.post-body .chat-key { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; margin: 2.5rem 0 .75rem; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.chat-key .swatch { display: inline-block; width: 1.5rem; height: .95rem; margin-right: .45rem; border-radius: 5px; vertical-align: -2px; box-shadow: 0 1px .5px var(--c-shadow); }
+.chat-key .swatch.out { background: var(--out); }
+.chat-key .swatch.in { background: var(--in); outline: 1px solid var(--c-border); }
+
+.chat { position: relative; display: flex; flex-direction: column; height: clamp(520px, 78vh, 800px); height: clamp(520px, 78svh, 800px); margin: 0 0 1rem; border: 1px solid var(--c-border); border-radius: 14px; overflow: hidden; background: var(--wall); color: var(--c-ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.38; scroll-margin-top: 1rem; }
+@media (max-width: 560px) { .chat { margin-left: -1rem; margin-right: -1rem; border-radius: 10px; height: min(84vh, 760px); height: min(84svh, 760px); } }
+.chat-head { display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px; background: var(--c-chrome); }
+.avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #d6e4f5; color: #3b6ea5; font-weight: 600; font-size: 17px; }
+.who { min-width: 0; }
+.who .name { font-size: 16px; font-weight: 500; line-height: 21px; }
+.who .status { min-height: 20px; font-size: 13px; line-height: 20px; color: var(--c-meta); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.who .status.live { color: var(--c-send); }
+.progress { position: relative; height: 2px; background: var(--c-border); }
+.progress span { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); transition: width .3s ease; }
+.pinned { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 16px; border: 0; border-bottom: 1px solid var(--c-border); background: var(--c-card); color: var(--c-ink); font: inherit; font-size: 13.5px; text-align: left; cursor: pointer; }
+.pinned svg { flex: none; color: var(--c-meta); }
+.pinned .pin-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 10px clamp(12px, 5%, 28px) 14px; }
+.log { display: flex; flex-direction: column; }
+
+/* Start card: in the site's type, sitting on the chat wall */
+.start { display: flex; min-height: 100%; align-items: center; justify-content: center; padding: 1rem 0; }
+.start-card { max-width: 21rem; padding: 20px 20px 18px; border-radius: 10px; background: var(--c-card); color: var(--text); box-shadow: 0 1px .5px var(--c-shadow); font-family: var(--font); font-weight: var(--weight); }
+.chat .start-card p { margin: 0 0 .7rem; font-size: 1rem; line-height: 1.5; }
+.chat .start-card .note { font-size: .875rem; color: var(--muted); }
+.start-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 1rem; }
+.btn-play { appearance: none; border: 0; border-radius: 999px; padding: .55rem 1.1rem; background: var(--accent); color: var(--bg); font: inherit; font-size: 1rem; cursor: pointer; }
+.btn-play:hover { opacity: .88; }
+.btn-link { appearance: none; border: 0; background: none; padding: .25rem 0; color: var(--accent); font: inherit; font-size: 1rem; cursor: pointer; }
+.btn-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+/* Messages */
+.row { display: flex; margin-top: 2px; }
+.row.first { margin-top: 10px; }
+.row.out { justify-content: flex-end; }
+.row.in { justify-content: flex-start; }
+.row.has-react { margin-bottom: 16px; }
+.bubble { position: relative; max-width: min(80%, 520px); padding: 6px 8px 8px 9px; border-radius: 8px; box-shadow: 0 1px .5px var(--c-shadow); font-size: 14.5px; overflow-wrap: anywhere; }
+.out .bubble { background: var(--out); }
+.in .bubble { background: var(--in); }
+.first.out .bubble { border-top-right-radius: 0; }
+.first.in .bubble { border-top-left-radius: 0; }
+.first.out .bubble::before, .first.in .bubble::before { content: ""; position: absolute; top: 0; width: 8px; height: 13px; }
+.first.out .bubble::before { right: -8px; background: var(--out); clip-path: polygon(0 0, 100% 0, 0 100%); }
+.first.in .bubble::before { left: -8px; background: var(--in); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+.bubble.bare { padding: 0; background: none !important; box-shadow: none; }
+.bubble.bare::before { display: none; }
+.text { white-space: pre-wrap; }
+.chat .text a { color: var(--c-link); text-decoration: none; }
+.chat .text a:hover { text-decoration: underline; }
+.text .ins { color: var(--c-meta); }
+.text .redacted { padding: 0 .3em; border-radius: 3px; background: var(--c-ink); color: var(--wall); font-size: .92em; }
+.spacer { display: inline-block; width: var(--meta-w, 52px); height: 1px; }
+.meta { position: absolute; right: 7px; bottom: 3px; display: flex; align-items: center; gap: 3px; font-size: 11px; line-height: 15px; color: var(--c-meta); white-space: nowrap; }
+.bubble.media-only { padding-bottom: 22px; }
+.bubble.bare .meta { position: static; width: max-content; margin: 4px 0 0 auto; padding: 1px 6px; border-radius: 8px; background: var(--c-chip); }
+.tick { display: inline-flex; color: var(--c-tick); }
+.tick.sent .second { display: none; }
+.tick.read { color: var(--c-read); }
+.quote { display: block; width: 100%; margin: 0 0 5px; padding: 5px 8px 6px; border: 0; border-left: 4px solid var(--q); border-radius: 6px; background: var(--c-soft); color: inherit; font: inherit; font-size: 13px; line-height: 1.35; text-align: left; cursor: pointer; }
+.quote.q-c { --q: #1f9e6b; }
+.quote.q-d { --q: #c4527f; }
+.q-name { display: block; font-size: 12.8px; font-weight: 600; color: var(--q); }
+.q-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--c-meta); }
+.chat .preview { display: block; margin: 0 0 6px; padding: 8px 10px; border-radius: 6px; background: var(--c-soft); color: inherit; text-decoration: none; }
+.chat .preview:hover .p-title { text-decoration: underline; }
+.p-title { display: block; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.p-domain { display: block; margin-top: 3px; font-size: 12px; color: var(--c-meta); }
+
+/* Photos and video notes, described in place */
+.media { position: relative; display: grid; place-items: center; width: min(220px, 56vw); border-radius: 6px; overflow: hidden; background: var(--c-tile) repeating-linear-gradient(135deg, rgba(255, 255, 255, .16) 0 9px, transparent 9px 18px); color: var(--c-tile-ink); }
+.media.tall { aspect-ratio: 4 / 5; }
+.media.square { aspect-ratio: 1; }
+.media img, .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.m-kind { position: absolute; top: 7px; left: 8px; padding: 1px 6px; border-radius: 5px; background: var(--c-chip); color: var(--c-chip-ink); font-size: 11.5px; font-weight: 600; }
+.m-desc { max-width: 85%; padding: 28px 6px 14px; font-size: 13px; font-style: italic; line-height: 1.35; text-align: center; }
+.m-play { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(11, 20, 26, .45); }
+.m-play::after { content: ""; margin-left: 4px; border-style: solid; border-width: 9px 0 9px 15px; border-color: transparent transparent transparent #fff; }
+.m-dur { position: absolute; left: 8px; bottom: 6px; padding: 0 5px; border-radius: 5px; background: rgba(11, 20, 26, .45); color: #fff; font-size: 11.5px; }
+.media.video .m-desc { position: absolute; bottom: 22px; padding: 0 10px; }
+.vnote { position: relative; width: min(190px, 48vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--c-tile) repeating-linear-gradient(135deg, rgba(255, 255, 255, .16) 0 9px, transparent 9px 18px); box-shadow: 0 1px .5px var(--c-shadow); }
+.vnote video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vnote .m-dur { left: 50%; bottom: 14px; transform: translateX(-50%); }
+.vnote.real { background: #000; }
+.vn-btn { position: absolute; inset: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.vn-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.vnote.real .m-play, .vnote.real .m-dur { transition: opacity .2s ease; }
+.vnote.real.playing .m-play, .vnote.real.playing .m-dur { opacity: 0; }
+.vnote.real::after { content: ""; position: absolute; inset: 0; border-radius: 50%; padding: 4px; background: conic-gradient(var(--c-send) calc(var(--p, 0) * 1turn), transparent 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; }
+.album { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; width: min(270px, 64vw); }
+.album .media { width: auto; aspect-ratio: 1; }
+.album .media.span { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+.album .m-desc { padding: 24px 4px 10px; font-size: 12px; }
+.media.real { display: block; aspect-ratio: auto; background: none; }
+.media.real.wide { width: min(300px, 64vw); }
+.media.real > .m-desc { display: none; }
+.media.real.missing { display: grid; place-items: center; min-height: 160px; background: var(--c-tile) repeating-linear-gradient(135deg, rgba(255, 255, 255, .16) 0 9px, transparent 9px 18px); }
+.media.real.missing img, .media.real.missing video { display: none; }
+.media.real.missing > .m-desc { display: block; }
+.vnote.real.missing { background: var(--c-tile) repeating-linear-gradient(135deg, rgba(255, 255, 255, .16) 0 9px, transparent 9px 18px); }
+.vnote.real.missing video { display: none; }
+.media.real img, .media.real video { position: static; display: block; width: 100%; height: auto; max-height: 340px; object-fit: cover; object-position: top; background: var(--c-tile); }
+.album.real { grid-template-columns: 1fr; width: min(320px, 68vw); }
+.album.real .media { width: auto; aspect-ratio: auto; }
+.album.real .media img { max-height: none; }
+
+/* Day and time chips, typing, reactions */
+.chip-row { display: flex; justify-content: center; margin: 14px 0 4px; }
+.chip { padding: 4px 12px; border-radius: 8px; background: var(--c-chip); color: var(--c-chip-ink); box-shadow: 0 1px .5px var(--c-shadow); font-size: 12.5px; line-height: 20px; text-align: center; }
+.chip.gap { background: transparent; box-shadow: none; font-style: italic; }
+.typing { position: relative; display: inline-flex; gap: 4px; margin-top: 10px; padding: 12px 14px; border-radius: 8px; border-top-left-radius: 0; background: var(--in); box-shadow: 0 1px .5px var(--c-shadow); }
+.typing::before { content: ""; position: absolute; top: 0; left: -8px; width: 8px; height: 13px; background: var(--in); clip-path: polygon(100% 0, 0 0, 100% 100%); }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--c-tick); animation: dots 1.2s infinite; }
+.typing i:nth-child(2) { animation-delay: .18s; }
+.typing i:nth-child(3) { animation-delay: .36s; }
+@keyframes dots { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.react { position: absolute; bottom: -15px; padding: 0 5px; border-radius: 12px; background: var(--c-card); box-shadow: 0 1px 2px var(--c-shadow); font-size: 13px; line-height: 21px; }
+.in .react { left: 10px; }
+.out .react { right: 10px; }
+.react.pop { animation: react .28s cubic-bezier(.3, 1.6, .6, 1) both; }
+@keyframes react { from { transform: scale(0); } to { transform: scale(1); } }
+.row.enter .bubble { animation: enter .2s ease-out both; }
+.out.enter .bubble { transform-origin: 100% 0; }
+.in.enter .bubble { transform-origin: 0 0; }
+@keyframes enter { from { opacity: 0; transform: scale(.94) translateY(6px); } to { opacity: 1; transform: none; } }
+.row.flash .bubble { animation: flash 1.9s ease-out; }
+@keyframes flash { 0%, 45% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 1px .5px var(--c-shadow); } }
+.new-pill { position: absolute; right: 16px; bottom: 124px; z-index: 2; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--c-card); color: var(--c-ink); box-shadow: 0 2px 6px var(--c-shadow); font: inherit; font-size: 13px; cursor: pointer; }
+
+/* Composer and playback controls */
+.composer { display: flex; align-items: flex-end; gap: 8px; padding: 8px 12px; background: var(--c-chrome); }
+.field { flex: 1; min-height: 40px; max-height: 100px; overflow: hidden; padding: 10px 16px; border-radius: 20px; background: var(--c-field); font-size: 15px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.placeholder { color: var(--c-tick); }
+.caret { display: none; width: 1.5px; height: 18px; margin-left: 1px; vertical-align: -3px; background: var(--c-send); animation: caret 1s steps(1) infinite; }
+.composer.active .caret { display: inline-block; }
+@keyframes caret { 50% { opacity: 0; } }
+.send { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c-send); color: #fff; transition: transform .12s ease; }
+.send.pulse { transform: scale(.86); }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 8px 16px 10px; border-top: 1px solid var(--rule); background: var(--bg); font-family: var(--font); font-weight: var(--weight); font-size: .9375rem; line-height: 1.6; }
+.controls button { appearance: none; border: 0; background: none; padding: 4px 0; color: var(--accent); font: inherit; cursor: pointer; }
+.controls button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.controls .play { min-width: 3.6em; text-align: left; }
+.speeds { display: flex; gap: 12px; }
+.controls .speeds button { color: var(--text); }
+.controls .speeds button[aria-pressed="true"] { color: var(--accent); }
+.count { margin-left: auto; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .controls { gap: 4px 13px; } .long { display: none; } .new-pill { bottom: 140px; } }
+
+/* Index and resources, in the site's list style */
+.post-body .catalog { margin: 0 0 1rem; }
+.post-body .catalog li { padding: .85rem 0 .95rem; border-top: 1px solid var(--rule); line-height: 1.7; }
+.post-body .catalog li:last-child { border-bottom: 1px solid var(--rule); }
+.cat-title { display: block; color: var(--accent); }
+.cat-desc { display: block; }
+.jump { appearance: none; border: 0; background: none; padding: 0; margin-top: .15rem; color: var(--accent); font: inherit; font-size: .875rem; cursor: pointer; }
+.jump:hover { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (prefers-reduced-motion: reduce) { .chat *, .chat *::before, .chat *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="CAD, home">CAD</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/" aria-current="page">Blog</a>
+    <a href="/writing.html">Writing</a>
+    <a href="/about.html">About</a>
+    <a href="/library.html">Library</a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode">Dark</button>
+  </nav>
+</header>
+
+<main>
+  <article>
+    <p class="post-date"><time datetime="2026-12-09">December 9, 2026</time></p>
+    <figure class="post-hero">
+      <img src="../images/previews/post007.jpg" alt="Daria Zvereva on a balcony at night in black sunglasses and a long black coat, with an apartment building behind her." width="1500" height="1000">
+      <figcaption>Photo courtesy of Daria Zvereva.</figcaption>
+    </figure>
+    <h1 class="post-title">007. Daria Zvereva, Stop Playing Architecture</h1>
+    <div class="entry-meta post-byline"><span class="author">Corri Greene &amp; Daria Zvereva</span></div>
+
+    <div class="post-body">
+      <p>It’s a Monday afternoon here in Texas, and I’d agreed earlier in the week to hit up my colleague and URL homie, Daria Zvereva. It was about 21:13 in Paris when my “yoooo” landed, and she answered with a photo of her lock screen: the steel back of a watch engraved Live &amp; Prosper, Travis Scott playing underneath. Shawty was working two jobs. I have wanted to do a guest post like this for a while, but I’d ghosted her for six months prior, and she made sure I remembered. Her terms were as such: we do it tomorrow, or we don’t do it. Sometimes you need that.</p>
+      <p>For the newcomers: Daria is an architect, curator and researcher who’s actively trying to outgrow the first of those titles. She did almost four years at OMA/AMO, capped off by Countryside: A Place to Live, Not to Leave, which took over some 60 classrooms of Doha’s first boys’ school. Since then it’s been a traveling pavilion for ASICS with CLOUD, mountains of soil and rock and an off-road track in Milan, Gucci’s architectural identity with SUB in Berlin, and a French visa granted for “international reputation.” Her stance is blunt: architecture deals in potential, and she doesn’t believe in potential.</p>
+      <p>She once told me that if you can’t bring an idea to life in 48 hours, don’t share it, and she held me to it. Transcribing audio is tedious, so we kept it all in text: three days of back-and-forth between her evenings and my meetings. We got into faking fame, invisible bridges, natural selection and why she stopped playing architecture. Here’s how it went down, message by message.</p>
+
+      <p class="chat-key">
+        <span><span class="swatch out" aria-hidden="true"></span>Corri Greene</span>
+        <span><span class="swatch in" aria-hidden="true"></span>Daria Zvereva</span>
+        <span>Times are Austin time. Paris is seven hours ahead.</span>
+      </p>
+
+      <div class="chat" id="chat" aria-label="The conversation">
+        <div class="chat-head">
+          <div class="avatar" aria-hidden="true">D</div>
+          <div class="who">
+            <div class="name">Daria</div>
+            <div class="status" id="status">Paris</div>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+        <button class="pinned" id="pinned" type="button" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.2 1.5l4.3 4.3-1.4.5-2.6 2.6.3 3-1.2 1.2-2.7-2.7-3.6 3.6-.9-.1-.1-.9 3.6-3.6-2.7-2.7 1.2-1.2 3 .3 2.6-2.6z" fill="currentColor"/></svg>
+          <span class="sr">Pinned message:</span>
+          <span class="pin-text" id="pin-text"></span>
+        </button>
+        <div class="wall" id="wall">
+          <div class="start" id="start">
+            <div class="start-card">
+              <p>Corri texts Daria at 2:12 PM on Monday, November 30.</p>
+              <p class="note">Watch the interview arrive message by message, or read every message at once.</p>
+              <div class="start-actions">
+                <button class="btn-play" id="start-play" type="button">Play the conversation</button>
+                <button class="btn-link" id="start-all" type="button">Show all messages</button>
+              </div>
+            </div>
+          </div>
+          <div class="log" id="log" role="log" aria-live="polite" aria-label="Messages"></div>
+          <div id="typing-slot" aria-hidden="true"></div>
+          <noscript><p class="chip">Turn on JavaScript to read the conversation.</p></noscript>
+        </div>
+        <button class="new-pill" id="new-pill" type="button" hidden>New messages</button>
+        <div class="composer" id="composer" aria-hidden="true">
+          <div class="field" id="field"><span id="field-text"></span><span class="caret"></span><span class="placeholder" id="placeholder">Message</span></div>
+          <div class="send" id="send"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M2.5 3.2l15 6.8-15 6.8 1.9-6.8zM4.4 10h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="controls" role="toolbar" aria-label="Playback">
+          <button class="play" id="play" type="button">Play</button>
+          <div class="speeds" role="group" aria-label="Speed">
+            <button type="button" data-speed="1" aria-pressed="true">1×</button>
+            <button type="button" data-speed="2" aria-pressed="false">2×</button>
+            <button type="button" data-speed="4" aria-pressed="false">4×</button>
+          </div>
+          <button id="next" type="button">Next<span class="long"> message</span></button>
+          <button id="all" type="button">Show all</button>
+          <span class="count" id="count">0 of 150</span>
+        </div>
+      </div>
+
+      <h2>Index</h2>
+      <ul class="plain-list catalog">
+        <li><span class="cat-title">Countryside: A Place to Live, Not to Leave (Doha, 2025)</span><span class="cat-desc">An exhibition across about 60 classrooms of a heritage boys' school. Daria worked on its Central Asia and South Caucasus galleries, sourcing more than 30 artists, researchers, filmmakers and institutions.</span><button class="jump" type="button" data-jump="m103">Show in chat »</button></li>
+        <li><span class="cat-title">ASICS pavilion, with CLOUD and Paul Cournet</span><span class="cat-desc">One moving pavilion across three cities in three countries. Daria worked on creative direction, architecture and collaborations.</span><button class="jump" type="button" data-jump="m93">Show in chat »</button></li>
+        <li><span class="cat-title">ACG × Mental Athletics, Milan, with CLOUD and AMSTERDAMBERLIN</span><span class="cat-desc">An activation at Spazio Maiocchi with mountains of soil and rock and the 666 LAPS track, a 150-meter indoor off-road loop (February 11–13, 2026).</span><button class="jump" type="button" data-jump="m93">Show in chat »</button></li>
+        <li><span class="cat-title">SUB, Berlin</span><span class="cat-desc">The office behind Balenciaga's architectural identity under Demna, now building Gucci's. Daria spent four months there.</span><button class="jump" type="button" data-jump="m86">Show in chat »</button></li>
+        <li><span class="cat-title">Re{form}, Paris</span><span class="cat-desc">Zara's pop-up exhibition and installation by John Galliano. Daria worked on it with the curators and researchers of 2050+.</span><button class="jump" type="button" data-jump="m86">Show in chat »</button></li>
+        <li><span class="cat-title">Stone Island projects</span><span class="cat-desc">Daria sourced artists and product designers and connected them to the brand, working with Samir Bantal.</span><button class="jump" type="button" data-jump="m94">Show in chat »</button></li>
+        <li><span class="cat-title">Renommée internationale</span><span class="cat-desc">The French talent visa (literally "international reputation") that brought Daria to Paris.</span><button class="jump" type="button" data-jump="m86">Show in chat »</button></li>
+      </ul>
+
+      <h2>Resources</h2>
+      <ul class="plain-list catalog">
+        <li><a class="cat-title" href="https://youtu.be/fpSt5ujd-sU" target="_blank" rel="noopener">Countryside, in Daria's own words</a><span class="cat-desc">A recorded talk on YouTube: the research, the Doha chapter and the population maps behind it.</span></li>
+        <li><a class="cat-title" href="https://www.instagram.com/p/DfRy930DDTf/" target="_blank" rel="noopener">The bridge that changes someone's life</a><span class="cat-desc">Daria's long read on Instagram.</span></li>
+        <li><a class="cat-title" href="https://www.instagram.com/p/DVV9wA4DKtu/" target="_blank" rel="noopener">Winter was about building clouds and modeling 666 laps mud track</a><span class="cat-desc">Daria on Instagram, on the Milan activation.</span></li>
+        <li><a class="cat-title" href="https://www.instagram.com/l.f.a_am/" target="_blank" rel="noopener">Library for Architecture (LFA)</a><span class="cat-desc">The Armenian team behind the books, films and folk-techno soundtrack in Countryside.</span></li>
+      </ul>
+    </div>
+
+    <div class="post-footer">
+      Conducted over WhatsApp, November 30 to December 2, 2026.
+    </div>
+
+    <!-- Newsletter signup: paste the signup block from post006.html here and set data-source="post007". -->
+  </article>
+
+  <section class="post-more" aria-label="Previous post">
+    <h2 class="section-title">Previous post</h2>
+    <article class="entry">
+      <h3 class="entry-title"><a href="/blog/post006.html">006. In Defense of Bad Art</a></h3>
+      <div class="entry-meta"><span class="author">Corri Greene</span><time datetime="2026-12-02">December 2, 2026</time></div>
+      <p class="entry-excerpt">Whenever I talk to a young or emerging artist, one of the first things I ask is, “What are you hoping to achieve with your art?” <a class="read-more" href="/blog/post006.html">Read more »</a></p>
+    </article>
+    <p><a href="/">More posts »</a></p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div>© 2026 CAD | Curatorial practice &amp; design consultancy</div>
+</footer>
+
+<script src="../js/site.js"></script>
+<!-- Newsletter signup overlay: paste the same overlay markup and script from post006.html here. -->
+<script>
+(() => {
+'use strict';
+
+/* Photos and videos from the chat, uploaded to /images/post007/. A key set to null shows a written description instead. */
+const MEDIA = {
+  lockscreen: { src: '../images/post007/lockscreen.jpg', w: 735, h: 1050 },
+  nowplaying: { src: '../images/post007/nowplaying.jpg', w: 828, h: 762 },
+  library: { src: '../images/post007/library.jpg', w: 739, h: 1600 },
+  boxes: { src: '../images/post007/boxes.jpg', w: 900, h: 1200 },
+  packaging: { src: '../images/post007/packaging.mp4', poster: '../images/post007/packaging-poster.jpg', w: 540, h: 720 },
+  timezone: { src: '../images/post007/timezone.jpg', w: 735, h: 1600 },
+  vnote1: { src: '../images/post007/vnote-library.mp4', poster: '../images/post007/vnote-library.jpg' },
+  vnote2: { src: '../images/post007/vnote-taxi.mp4', poster: '../images/post007/vnote-taxi.jpg' },
+  slide1: { src: '../images/post007/slide-1.jpg', w: 1400, h: 644 },
+  slide2: { src: '../images/post007/slide-2.jpg', w: 1400, h: 644 },
+  slide3: { src: '../images/post007/slide-3.jpg', w: 1400, h: 644 }
+};
+
+const DAYS = ['Monday, November 30', 'Tuesday, December 1', 'Wednesday, December 2'];
+const DATES = ['2026-11-30', '2026-12-01', '2026-12-02'];
+const NAMES = { c: 'Corri', d: 'Daria' };
+
+/* s: c = Corri, d = Daria. d: day index. t: Austin time. r: reply to. re: reaction. md: media. */
+const M = [
+{id:'m1', s:'c', d:0, t:'2:12 PM', x:`yoooo`},
+{id:'m2', s:'c', d:0, t:'2:12 PM', x:`it's corri`},
+{id:'m3', s:'d', d:0, t:'2:12 PM', x:`Hey Cori!`},
+{id:'m4', s:'c', d:0, t:'2:12 PM', x:`how the hell are you?`},
+{id:'m5', s:'d', d:0, t:'2:13 PM', md:{type:'photo', key:'lockscreen', shape:'tall', desc:`Her lock screen at 21:13: the back of a watch engraved Live & Prosper, Travis Scott playing`}},
+{id:'m6', s:'d', d:0, t:'2:13 PM', x:`Live and prosper and listen to ALRIGHT by Travis, working 2 jobs!`},
+{id:'m7', s:'d', d:0, t:'2:13 PM', x:`And you, my friend?`},
+{id:'m8', s:'d', d:0, t:'2:14 PM', md:{type:'photo', key:'nowplaying', shape:'square', desc:`Now playing at 21:13: Ok Alright (feat. ScHoolboy Q) by Travis Scott and ScHoolboy Q`}},
+{id:'m9', s:'c', d:0, t:'3:22 PM', x:`Im working on this project while I should be working`},
+{id:'m10', s:'c', d:0, t:'3:22 PM', x:`making my own library`},
+{id:'m11', s:'c', d:0, t:'3:26 PM', x:`going to be lending out some of my rare books to the public`},
+{id:'m12', s:'d', d:0, t:'3:30 PM', x:`That sounds cool!`},
+{id:'m13', s:'c', d:0, t:'3:53 PM', md:{type:'photo', key:'library', shape:'tall', desc:`The library's site in development: book covers, each marked Available`}},
+{id:'m14', s:'c', d:0, t:'3:53 PM', x:`still in development but it's coming along`},
+{id:'m15', s:'d', d:0, t:'3:54 PM', x:`Bravo!`, ed:true},
+{id:'m16', s:'c', d:0, t:'3:55 PM', x:`haha thanks`},
+{id:'m17', s:'c', d:0, t:'3:55 PM', md:{type:'photo', key:'boxes', shape:'tall', desc:`Shipping boxes stamped CAD HOUSE LIBRARY`}},
+{id:'m18', s:'c', d:0, t:'3:55 PM', md:{type:'video', key:'packaging', shape:'tall', dur:'0:02', desc:`The packaging`}},
+{id:'m19', s:'c', d:0, t:'3:55 PM', x:`Packaging almost done`},
+{id:'m20', s:'d', d:0, t:'3:55 PM', x:`Big one!`},
+{id:'m21', s:'c', d:0, t:'3:56 PM', x:`gonna launch in like a month just getting the rollout down`},
+{id:'m22', s:'c', d:0, t:'5:01 PM', x:`but let's chat tomorrow about you doing a guest post`},
+{id:'m23', s:'d', d:0, t:'5:01 PM', x:`Cori if you ghost me for 6 months again I'm not going to believe you`},
+{id:'m24', s:'d', d:0, t:'5:01 PM', x:`So we do it tomorrow or we don't do it 😭😭😭😭`},
+{id:'m25', s:'c', d:0, t:'5:02 PM', x:`Lmao nah I gotchuuuu`},
+{id:'m26', s:'d', d:0, t:'5:02 PM', x:`Precise`},
+{id:'m27', s:'d', d:0, t:'5:02 PM', x:`Going to sleep now\nWill message you in my morning time`},
+{id:'m28', s:'c', d:0, t:'5:02 PM', x:`Im trying to get better at sticking to meetings. I work for a startup so my schedule is gross`},
+{id:'m29', s:'c', d:0, t:'5:02 PM', x:`let's do that`},
+{id:'m30', s:'d', d:0, t:'5:03 PM', x:`No complaints and no excuses`},
+{id:'m31', s:'d', d:0, t:'5:03 PM', x:`I did it while working at SUB`},
+{id:'m32', s:'d', d:0, t:'5:03 PM', x:`So you can do it`},
+{id:'m33', s:'c', d:0, t:'5:03 PM', x:`I would imagine SUB is far more organized than the shit they have me on here haha`},
+{id:'m34', s:'c', d:0, t:'5:03 PM', x:`but trust me I hear you`},
+{id:'m35', s:'c', d:0, t:'5:03 PM', x:`need that fr`},
+{id:'m36', s:'c', d:0, t:'5:03 PM', x:`most people just let it go`},
+{id:'m37', s:'d', d:0, t:'5:03 PM', x:`Read the texts I sent you`},
+{id:'m38', s:'d', d:0, t:'5:04 PM', x:`So you understand the depth`},
+{id:'m39', s:'d', d:0, t:'5:04 PM', x:`I'm not [redacted]`},
+{id:'m40', s:'c', d:0, t:'5:04 PM', x:`wym?`},
+{id:'m41', s:'d', d:0, t:'5:04 PM', x:`I was writing about the biggest nuclear sites, with a larger number of nuclear tests than anywhere in the world`},
+{id:'m42', s:'d', d:0, t:'5:05 PM', x:`So it won't be just a cute picture using art as a background`},
+{id:'m43', s:'c', d:0, t:'5:05 PM', x:`SHHEEEESH`},
+{id:'m44', s:'c', d:0, t:'5:05 PM', x:`HEY I HEAR YOU`},
+{id:'m45', s:'d', d:0, t:'5:05 PM', x:`That's why I'm saying\nWhile I'm sleeping read the texts))))))`},
+{id:'m46', s:'c', d:0, t:'5:05 PM', x:`thats real tho`},
+{id:'m47', s:'c', d:0, t:'5:05 PM', x:`I like your style man`},
+{id:'m48', s:'d', d:0, t:'5:05 PM', x:`Kidding no worries`},
+{id:'m49', s:'c', d:0, t:'5:06 PM', x:`oh nahhh thats affirmation`},
+{id:'m50', s:'c', d:0, t:'5:06 PM', x:`I FELT that`},
+{id:'m51', s:'c', d:0, t:'5:06 PM', x:`keep me honest`},
+{id:'m52', s:'c', d:0, t:'5:06 PM', x:`im used to navigating bullshit with people so I tend to bullshit unless it feels real`},
+{id:'m53', s:'d', d:0, t:'5:06 PM', x:`No bullshit here`},
+{id:'m54', s:'c', d:0, t:'5:09 PM', x:`what time is it for you rn?`},
+{id:'m55', s:'c', d:0, t:'5:10 PM', x:`I wanna shoot for around noon-ish to chat\n\nand we can literally spend 30 minutes in WhatsApp to go over the idea.\n\nim thinking a guest post where you elaborate on a project/idea/thought whatever distilled to maybe 1500 words`},
+{id:'m56', s:'d', d:1, t:'12:50 AM', x:`Let me know I think I can do CET noon easily`},
+{id:'m57', s:'d', d:1, t:'12:50 AM', x:`Right now it's 07:50 am`},
+{id:'m58', s:'c', d:1, t:'8:44 AM', x:`It's 8:44 AM for me now`},
+{id:'m59', s:'d', d:1, t:'8:45 AM', x:`Let's connect in my evening?`},
+{id:'m60', s:'d', d:1, t:'8:45 AM', x:`Or what's your plan`},
+{id:'m61', s:'c', d:1, t:'8:45 AM', x:`Yeah, let's do it`},
+{id:'m62', s:'c', d:1, t:'8:45 AM', x:`I wanted to see what's too late for you?`},
+{id:'m63', s:'c', d:1, t:'8:45 AM', x:`it's like 4 PM there yeah?`},
+{id:'m64', s:'d', d:1, t:'8:45 AM', x:`15:45\nWhich city you at?`},
+{id:'m65', s:'c', d:1, t:'8:46 AM', x:`Austin, TX`},
+{id:'m66', s:'d', d:1, t:'8:46 AM', md:{type:'photo', key:'timezone', shape:'tall', desc:`A search: 7:00 PM in Paris is 12:00 PM (noon) in Austin`}},
+{id:'m67', s:'c', d:1, t:'8:47 AM', x:`im cool with just starting a chat here too.\n\nI'll frame some questions for ya or you can share whatever you're interested in rn. keep it informal and quick so I can actually put it out in a reasonable time`},
+{id:'m68', s:'d', d:1, t:'8:47 AM', x:`Super`},
+{id:'m69', s:'c', d:1, t:'8:47 AM', x:`doing transcription from audio is tedious`},
+{id:'m70', s:'d', d:1, t:'8:47 AM', x:`Clear`},
+{id:'m71', s:'c', d:1, t:'8:47 AM', x:`Noon it is`},
+{id:'m72', s:'d', d:1, t:'8:47 AM', x:`I can do text`},
+{id:'m73', s:'c', d:1, t:'8:47 AM', x:`bet`},
+{id:'m74', s:'c', d:1, t:'8:47 AM', x:`let's doooo itt`},
+{id:'m75', s:'d', d:1, t:'8:47 AM', x:`Yassss`},
+{id:'m76', s:'d', d:1, t:'11:18 AM', x:`You can send me your questions or thoughts`},
+{id:'m77', s:'c', d:1, t:'11:19 AM', x:`about to in a moment`},
+{id:'m78', s:'c', d:1, t:'11:19 AM', x:`heading out of a meeting in a bit and I'll send along!`, re:'🙏'},
+{id:'m79', s:'d', d:1, t:'11:26 AM', x:`Good luck!`},
+{id:'m80', s:'c', d:1, t:'11:45 AM', x:`ok im all set!`},
+{id:'m81', s:'c', d:1, t:'11:50 AM', x:`i know this convo has been in the works for a hot minute but im glad we're finally getting to it! you once said if you can't make an idea alive in 48 hours then don't share it. glad you're holding me to that same standard haha`},
+{id:'m82', s:'c', d:1, t:'11:54 AM', x:`that being said, let's get into it!\n\nfirst, for anyone who's never heard of you (hi, newcomers): give us the wiki facts. who are you, and what's your practice in one or two sentences?`},
+{id:'m83', s:'d', d:1, t:'11:56 AM', x:`I'm Daria, architect, curator and researcher who spent the last 5 months in Paris working globally and independently, 4 months in Berlin working with SUB global and almost 4 years working at OMA/AMO.\nThe rest is history.`},
+{id:'m84', s:'d', d:1, t:'11:57 AM', x:`I don't have any AI edit on it and English is my 4th language so please correct my writing if there is any typo`, re:'❤️'},
+{id:'m85', s:'c', d:1, t:'12:10 PM', x:`your english is great, genuinely nothing to fix! "the rest is history" is such a line, but nah, i wanna unpack the rest.\n\nso how are you actually doing, post-doha, post-oma? resting or already scheming`},
+{id:'m86', s:'d', d:1, t:'12:23 PM', x:`Don't think I'm good at "resting."\nI'd rather work "in a shadow" and let everybody know with concrete results.\nStraight after OMA I started a collaboration with CLOUD and Paul Cournet, where we were working together and won the ASICS project, which was very interesting as a project typology: 3 cities, 3 countries, 1 moving pavilion and countless participants.\nI myself experienced it in Marseille, 7 months after we started the project.\nThen I moved to Berlin due to an invitation to collaborate with SUB global, and dived into the world of Gucci: the architectural identity that the office builds now, as they did for the past decade for Balenciaga under creative director Demna.\n\nIn between OMA and CLOUD I applied for a special visa in France (called Renommée internationale, which means "international reputation" or "worldwide fame" in French), and when I received it (manipulated successfully and made the state believe I'm that famous) I moved to Paris in late June. I landed in the "promised land" on exactly the same day as the first heatwave, +40 degrees, and a week after I was on the site visit for the Re{form} Zara pop-up exhibition and installation by John Galliano in Paris, where I participated in the project with the team of curators and researchers of the 2050+ office.\nCurrently I am "working in the shadow," expanding the team, continents of influence and international projects. Soon we harvest!`},
+{id:'m87', s:'c', d:1, t:'12:33 PM', x:`waaaaaait hold on...did you hit a "fake it till you make it"?\n\nhow on earth did you convince the french government to think you were famous? that's willlld`},
+{id:'m88', s:'d', d:1, t:'12:34 PM', x:`(You don't have to include it but I'm the greatest manipulator and can sell you a pen)`},
+{id:'m89', s:'c', d:1, t:'12:35 PM', x:`and i think i've seen that pavilion before. was this something you had to pitch to ASICS? this sounds like a defense contract man haha`},
+{id:'m90', s:'c', d:1, t:'12:35 PM', r:'m88', x:`oh we GOTTA include that. (i'm the same btw)`},
+{id:'m91', s:'d', d:1, t:'12:38 PM', r:'m87', x:`Based on my international experience I had enough to pretend that I have an international reputation (not only the reputation of horrific Daria from [redacted], who interns are scared to join a team with).\nBut in terms of "fake it till you make it," I think I first made it all, and only later started realizing what the hell I am doing, was doing and want to do.\nFor me personally it all started (the mind shift that I'm not an architect but more to this world) in January 2026. The whole image changed after I tried to publicly answer the question "What are you actually doing?" I still receive this question a lot, as it's not as easy to specify as saying "I do architecture."\nI'm quite inspired by the quote of Yury Grigoryan, who said that he focuses on "social architecture": building invisible bridges rather than actual ones.`},
+{id:'m92', s:'c', d:1, t:'12:43 PM', x:`we're alike in that way. a refusal to define one's practice expands your options of what you CAN do, not what you're tasked to do.\n\nand yury's line about invisible bridges is so good. what's one bridge you built that nobody would ever see?\n(and are you allowed to tell us?)`},
+{id:'m93', s:'d', d:1, t:'12:44 PM', r:'m89', x:`I was lucky enough to be invited to participate in this project at the stage of creative direction, architecture and pitching collaborations within the pavilion. At the end, architecture always wins, but in a nutshell the project is much deeper and involves production, curation, venue sourcing, event planning, etc.\n\nI left for Berlin after we developed the concept, and CLOUD together with ASICS did a fantastic job realizing this project.\n\nI actually forgot that in between ASICS, the visa submission, SUB and moving to Germany, I also worked with CLOUD and AMSTERDAMBERLIN on the ACG activation with Mental Athletics at Spazio Maiocchi, where we built mountains from soil and rocks and the 666 LAPS track. (The 666 LAPS track at Spazio Maiocchi in Milan was a 150-meter indoor off-road loop built for the Exhibition of S.P.E.E.D. (Mostra di Velocità), February 11–13, 2026.)`},
+{id:'m94', s:'d', d:1, t:'12:53 PM', r:'m92', x:`Actually, that was something I discovered while working with Samir Bantal at OMA/AMO.\nHe was the example and the "first Creative Director" in architecture I met on my path. Way before everybody started calling themselves CD.\nI was working on Stone Island projects and quickly realized the passion of connecting artists and product designers to the brand. First I was sourcing and discovering (hunting). I wanted to be the first one, as a discovered gem is shining bright and you want to be the first to connect and collaborate.\nA lot of beautiful collaborations and long-standing relationships were born from those connections, and it was always a high bar of selection, communication and product development: testing, adjusting, pivoting, executing.\n\nCountryside: A Place to Live, Not to Leave was the peak of my career at OMA and the last project before I moved on.\n\nI sourced and connected over 30 artists, researchers, filmmakers and institutions from Europe and Central Asia, shaping the cultural content of the exhibition. I was in charge of the context of Central Asia, and my aim was not to take others' stories and tell them on their behalf, but to create a platform for different voices and points of view.`},
+{id:'m95', s:'d', d:1, t:'12:53 PM', md:{type:'vnote', key:'vnote1', dur:'0:08'}},
+{id:'m96', s:'c', d:1, t:'12:53 PM', x:`ok soil mountains and a 666 laps track? that's a wild resume man. (i'll ask you for a plain-english cheat sheet at the end, one line per project, so readers don't get lost in the acronyms haha.)`},
+{id:'m97', s:'d', d:1, t:'12:56 PM', link:{title:`Daria on Instagram: "Winter was about building clouds and modeling 666 laps mud track."`, domain:'www.instagram.com', url:'https://www.instagram.com/p/DVV9wA4DKtu/'}, x:`https://www.instagram.com/p/DVV9wA4DKtu/`, re:'❤️'},
+{id:'m98', s:'d', d:1, t:'12:56 PM', x:`The bridge that changes someone's life\n\nhttps://www.instagram.com/p/DfRy930DDTf/`, re:'❤️'},
+{id:'m99', s:'d', d:1, t:'12:57 PM', x:`It's a long read`},
+{id:'m100', s:'c', d:1, t:'12:57 PM', r:'m94', x:`"a platform for different voices, not telling their stories for them" is the heart of the whole thing and it's going in.\n\ni can completely relate to that concept of discovery, its the entire point of this blog, to find people (like yourself) and connect them to an audience who would appreciate them. audiences these days aren't curious so the actual practitioners often get overlooked`, re:'❤️'},
+{id:'m101', s:'c', d:1, t:'1:00 PM', r:'m94', x:`ok quick one, you said Countryside: A Place to Live, Not to Leave was "the peak of your career at OMA." what made it that one? what did it let you do that nothing else there did?`},
+{id:'m102', s:'c', d:1, t:'1:00 PM', r:'m99', x:`i'm going to have a resources section on this post which will include longer stuff like this so dont stress about context`, re:'🙏'},
+{id:'m103', s:'d', d:1, t:'1:13 PM', r:'m101', link:{title:'Library for architecture [LFA] (@l.f.a_am) • Instagram profile', domain:'www.instagram.com', url:'https://www.instagram.com/l.f.a_am/'}, x:`Mainly because this project is not about architecture for me personally.\nThat is something great about AMO: the research itself was going for more than a decade, and for the second chapter we operated in an existing school where classrooms became our "galleries."\nIn total it was around 60 classrooms, each with its own topic.\nWe divided the ground floor into three wings (Africa, Middle East and Asia, and inside Asia I was working on the topic of Central Asia and the Southern Caucasus, 5 galleries in total).\nAs the building is considered heritage (the first boys' school in Doha, where the Emir and the father of the Emir studied, among other important state shapers), the architectural intervention was limited, but we definitely had fun turning basketball playgrounds into broccoli fields.\n\nIn the best tradition of [redacted], the research was shown like it was in the Guggenheim: wallpapers, video and audio materials. I was the one fighting for objects and installations, and it was a big honor to collaborate with different artists. The team of Armenia ([LFA](https://www.instagram.com/l.f.a_am/)) brought books about the Armenian countryside, made films and even a soundtrack for the pavilion (a mix between folk music and techno).\nWe built a huge nuclear map with explosions in different spaces in another room. The timeline of Central Asia from the Achaemenid Empire to our days is wrapping another room. Artist Nazira Karimi contributed her 7-channel movie, and we repositioned the screens spatially.\nWe brought 80`, re:'❤️'},
+{id:'m104', s:'d', d:1, t:'1:18 PM', x:`We brought an 80-kilogram installation from Tashkent (Uzbekistan) to Rotterdam and later to Doha, silk collectors (of silk from Soviet Georgia specifically) shared their rare samples for the exhibition, "dark tourism" explorers with more than 2 million followers on YouTube donated their movie about a forgotten cosmodrome in Kazakhstan… I can keep and keep adding details, but my favorite part was the 3D-printed skeletons of a mammoth that were supposed to be on the upper level (the first floor was dedicated to the Guggenheim exhibition of Countryside, and the ground floor to the new chapter), but they didn't fit upstairs, so we had them in front of the central wing of the school (the fiasco turned out to be quite Instagrammable)`},
+{id:'m105', s:'d', d:1, t:'1:18 PM', x:`I forgot what the question was, let me reread it`},
+{id:'m106', s:'d', d:1, t:'1:18 PM', md:{type:'vnote', key:'vnote2', dur:'0:08'}, re:'❤️'},
+{id:'m107', s:'d', d:1, t:'1:19 PM', x:`So trying to answer shortly\n"what did it let you do that nothing else there did?"\n\nIt let me stop playing architecture and play much bigger\nAt least in my system of values and understanding`},
+{id:'m108', s:'d', d:1, t:'1:21 PM', x:`Maybe it's good to watch this video where I explain Countryside in my own words\n\nhttps://youtu.be/fpSt5ujd-sU`},
+{id:'m109', s:'c', d:1, t:'1:21 PM', x:`"stop playing architecture and play much bigger" is going straight in the post!!\n\nin one sentence, what's the bigger game? what can you do now that you couldn't as an architect?`},
+{id:'m110', s:'d', d:1, t:'1:21 PM', x:`Because it's huge and here I'm just giving very short WhatsApp chat answers`},
+{id:'m111', s:'c', d:1, t:'1:21 PM', x:`that's what the people neeeed! haha`},
+{id:'m112', s:'d', d:1, t:'1:23 PM', x:`I think architecture is working with potential and I don't believe in potential. It's an empty space for me.\nI believe in working with what I've got. And Countryside was about reality, even though it has a good amount of speculation about the future on Earth we were trying to defend: that humans need to move from cities to the countryside. The research was based on the territories where the majority of us (the human population) will be living by the end of the century.`},
+{id:'m113', s:'d', d:1, t:'1:25 PM', md:{type:'album', items:[
+  {key:'slide1', desc:`Countryside, 2020: the research first shown at the Guggenheim`},
+  {key:'slide2', desc:`Countryside Doha, 2025: an arc from Africa through the Middle East and Central Asia to China`},
+  {key:'slide3', desc:`World population, 2025: 77 percent lives in Africa, Asia and MENA`}
+]}},
+{id:'m114', s:'d', d:1, t:'1:25 PM', x:`Check the video`},
+{id:'m115', s:'c', d:1, t:'1:28 PM', x:`dawg im so old i didnt even notice that was a video... can you tell i never use whatsapp? haha`},
+{id:'m116', s:'d', d:1, t:'1:28 PM', x:`Boomers…`},
+{id:'m117', s:'c', d:1, t:'1:29 PM', x:`daaaaaamn im not THAT old haha im only 30 man`},
+{id:'m118', s:'d', d:1, t:'1:29 PM', x:`Lol you still can learn WhatsApp 😭`},
+{id:'m119', s:'d', d:1, t:'1:29 PM', x:`I'm 28`},
+{id:'p1', k:'pin', s:'d', d:1, t:'1:29 PM', target:'m108'},
+{id:'m120', s:'d', d:1, t:'1:29 PM', x:`Pinned it for you`},
+{id:'m121', s:'c', d:1, t:'1:33 PM', x:`something about your work I really enjoy is that it isn't simply theoretical. these are arguments with clear ideas presented.\n\nnot only that, you examine things through a cultural context and how people will actually live with and beyond an idea. one of my biggest gripes with the design/architecture field is that it's championed by aesthetics.\n\nwhich is fine but it's less servile than design needs to be to be effective.`},
+{id:'m122', s:'c', d:1, t:'1:33 PM', x:`was this pragmatism something you developed over time working or was this always the North Star of your work?`},
+{id:'m123', s:'d', d:1, t:'1:43 PM', x:`Survival was the North Star of my work (joking)\nBut actually I met practical architecture when others were daydreaming in class.\nI spent more time on the construction site than in university, working from my 2nd year, then quite early I realized how the machine is working and where in the food chain architects are (surprise, they don't tell you when you apply to a school: you will be the last one in that chain).\nThen quite early (I was 24) I got offered a position at a real estate firm in the country where building buildings is actually an industry, not a dream like here in Europe. And I was supposed to be managing the product, where architecture was perceived as a product. And straight before I signed my "golden ticket," the full-scale war started and I had to escape and crossed Europe without documents, becoming a refugee for long years. (Now you understand why I'm so happy about my visa? We legal now, baby! (We: me, myself and I))\n\nI started working on big projects such as state museums, real estate clients, city mayors and personal projects before I turned 20. By the age of 24 I understood that I'm interested in architecture as a product, and I'm not going to buy into the concept they sell in university anymore. The only faith I had was the Office for Metropolitan Architecture, where Rem and the founders challenged the concept of beauty and aesthetics and brought "another opinion" to the attention.\nI wanted to be a part of the business machine, but life had other plans, and I started again as an intern, but with something no one can take from me: Eastern hardening and a business-awakened, solutions-oriented mind.`},
+{id:'m124', s:'d', d:1, t:'1:45 PM', x:`Sorry the road was bumpy, it's a lot of typos`},
+{id:'m125', s:'c', d:1, t:'1:52 PM', x:`Jokes aside the survival bit is reaaaal. My practice started out of a need not to come in last too… most of my friends who were fresh from uni couldn't find work so I dropped out and started designing for clients on my own so I feel you. (It's how I met Gallardo and ASAP Rocky actually but this is about you haha)\n\nThe path of self-initiation is so necessary man, theres nobody who will create that framework for you so kudos for starting so young man, that's admirable as hell.\n\ndefinitely a quality I aspire to adopt myself…`},
+{id:'m126', s:'c', d:1, t:'1:56 PM', x:`congrats on the visa man I know that kind of thing must have been heavy as hell, but fuck what a turnaround….\n\nnow the food chain thing: nobody tells you architects are last in it when you apply. who's at the front of the chain, and what did you do to move up?\n\nI think a lot of young and emerging designers and architects find themselves demoralized by the bureaucracy.\n\nis freedom attainable?`},
+{id:'m127', s:'d', d:1, t:'1:56 PM', x:`Want to work with Gallardo Rocky Travis Cactus`},
+{id:'m128', s:'c', d:1, t:'1:57 PM', x:`I think im hitting this wall myself of working for clients with clout but it does little for my personal practice or goals.\n\nhoping this conversation can offer some insight on how an artist can break their lockstep journey with capitalism`},
+{id:'m129', s:'c', d:1, t:'1:57 PM', x:`let's make it happen`},
+{id:'m130', s:'c', d:1, t:'1:58 PM', x:`might be able to swing that with a solid pitch`},
+{id:'m131', s:'d', d:1, t:'1:58 PM', x:`I am ready to show you my pitches and presentations`},
+{id:'m132', s:'d', d:1, t:'1:58 PM', x:`but I want to play bigger`},
+{id:'m133', s:'d', d:1, t:'1:58 PM', x:`rather with Cactus or bigger than Cactus`},
+{id:'m134', s:'d', d:1, t:'1:58 PM', x:`I want more bigger larger`},
+{id:'m135', s:'d', d:1, t:'1:58 PM', x:`Between the brackets I'm tired of my work being leaked`},
+{id:'m136', s:'d', d:1, t:'2:04 PM', x:`"nobody tells you architects are last in it when you apply. who's at the front of the chain, and what did you do to move up?"\n\nAs I'm coming from a different market I can only have something like a perspective but not the actual answer on who is in front of the chain. In my experience landowners are in front, but of course there is no bigger ownership than a state, especially in totalitarian countries (the type of countries I'm coming from)\n\nHere we hit the wall with:\n{{a verse from Kanye West's "Power"}}\n\n"is freedom attainable?"\n\nBro, I only believe in natural selection. We are the same animals and you either adapt to your environment or it eats you.\n\nSome of the best and most free people I worked with in architecture don't call themselves architects. They are moved by hunger and they are always learning and taking the freedom that school didn't take from them.`},
+{id:'m137', s:'d', d:1, t:'2:08 PM', x:`Who doesn't love capitalism can't play the game`},
+{id:'m138', s:'d', d:1, t:'2:08 PM', x:`And earn at the end of the day`},
+{id:'m139', s:'c', d:1, t:'2:11 PM', x:`hunger is the only motivator any creative person needs whether thats a philosophical or physical hunger it don't matter\n\nwithout it you starve`},
+{id:'m140', s:'c', d:1, t:'2:12 PM', x:`this was a great chat so far! gonna distill this down a lot and get an outline finished this week and may keep tossing you questions as stuff pops in my head`},
+{id:'m141', s:'c', d:1, t:'2:12 PM', x:`if that's cool`},
+{id:'m142', s:'d', d:1, t:'2:13 PM', x:`Of course! Any second`},
+{id:'m143', s:'c', d:1, t:'2:13 PM', x:`im going into another meeting so let me hit you in a bit or tomorrow because it's evening for ya right?`},
+{id:'m144', s:'d', d:1, t:'2:15 PM', x:`No worries\nHit me up anytime and I will answer in my time zone`},
+{id:'m145', s:'c', d:1, t:'4:17 PM', x:`yo you think you could help me understand the immigration process for Europe? im trying to move out the states fr`},
+{id:'m146', s:'d', d:2, t:'1:25 AM', x:`It really depends from country to country\nYou either have a work visa or you do freelance, talent visa (like in the UK and France)`},
+{id:'m147', s:'d', d:2, t:'2:51 AM', x:`Digital nomad visa is also for independent freelancers\nI know that in Spain you can get it and Greece also`},
+{id:'m148', s:'c', d:2, t:'7:29 AM', x:`honestly im open to either route. I started as a freelancer but work for a startup these days (more stable ironically)`},
+{id:'m149', s:'d', d:2, t:'7:29 AM', x:`You need to choose the country first and then see what it can offer`},
+{id:'m150', s:'d', d:2, t:'7:29 AM', x:`Rules are not the same in different countries`}
+];
+
+/* ---------- Helpers ---------- */
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain = s => String(s || '').replace(/\{\{(.+?)\}\}/g, '[$1]').replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '$1');
+const words = m => m.md ? 8 : plain(m.x).split(/\s+/).filter(Boolean).length;
+
+function fmt(s) {
+  const re = /\[redacted\]|\{\{(.+?)\}\}|\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(s))) {
+    out += esc(s.slice(last, m.index));
+    if (m[0] === '[redacted]') out += '<span class="redacted">[redacted]</span>';
+    else if (m[1] != null) out += `<em class="ins">[${esc(m[1])}]</em>`;
+    else if (m[2] != null) out += `<a href="${esc(m[3])}" target="_blank" rel="noopener">${esc(m[2])}</a>`;
+    else out += `<a href="${esc(m[4])}" target="_blank" rel="noopener">${esc(m[4])}</a>`;
+    last = re.lastIndex;
+  }
+  return out + esc(s.slice(last));
+}
+
+function minutesOf(day, t) {
+  const [hm, ap] = t.split(' ');
+  let [h, mi] = hm.split(':').map(Number);
+  if (ap === 'PM' && h !== 12) h += 12;
+  if (ap === 'AM' && h === 12) h = 0;
+  return day * 1440 + h * 60 + mi;
+}
+const pad = n => String(n).padStart(2, '0');
+function parisTime(m) { const x = (m.at + 7 * 60) % 1440; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; }
+function isoOf(m) { const x = m.at % 1440; return `${DATES[m.d]}T${pad(Math.floor(x / 60))}:${pad(x % 60)}-06:00`; }
+function gapLabel(min) {
+  const h = Math.floor(min / 60) + (min % 60 >= 45 ? 1 : 0);
+  const w = ['', 'An hour', 'Two hours', 'Three hours', 'Four hours', 'Five hours', 'Six hours', 'Seven hours', 'Eight hours', 'Nine hours', 'Ten hours'];
+  return `${w[h] || h + ' hours'} later`;
+}
+
+/* ---------- Build the event list ---------- */
+const byId = {};
+const EVENTS = [];
+let prevAt = null, prevDay = null;
+for (const m of M) {
+  m.at = minutesOf(m.d, m.t);
+  byId[m.id] = m;
+  if (prevDay !== m.d) EVENTS.push({ k: 'day', label: DAYS[m.d] });
+  else if (prevAt !== null && m.at - prevAt >= 60) EVENTS.push({ k: 'gap', label: gapLabel(m.at - prevAt) });
+  EVENTS.push({ k: m.k === 'pin' ? 'pin' : 'msg', m });
+  prevAt = m.at; prevDay = m.d;
+}
+const TOTAL = M.filter(m => m.k !== 'pin').length;
+
+/* ---------- Pause-aware timer ---------- */
+class Waiter {
+  constructor() { this.paused = true; this.timer = null; this.res = null; this.left = 0; this.total = 0; this.t0 = 0; }
+  wait(ms) {
+    this.flush();
+    this.total = this.left = Math.max(0, ms);
+    return new Promise(r => { this.res = r; if (!this.paused) this.arm(); });
+  }
+  arm() { this.t0 = performance.now(); this.timer = setTimeout(() => this.done(), this.left); }
+  done() { if (this.timer) clearTimeout(this.timer); this.timer = null; const r = this.res; this.res = null; this.left = 0; if (r) r(); }
+  settle() { if (this.timer) { clearTimeout(this.timer); this.timer = null; this.left = Math.max(0, this.left - (performance.now() - this.t0)); } }
+  pause() { if (this.paused) return; this.paused = true; this.settle(); }
+  resume() { if (!this.paused) return; this.paused = false; if (this.res && !this.timer) this.arm(); }
+  flush() { if (this.res) this.done(); }
+  scale(f) { if (!this.res) return; this.settle(); const spent = this.total - this.left; this.left *= f; this.total = spent + this.left; if (!this.paused) this.arm(); }
+  progress() { if (!this.total) return 1; let left = this.left; if (this.timer) left -= performance.now() - this.t0; return clamp(1 - left / this.total, 0, 1); }
+}
+
+/* ---------- Elements and state ---------- */
+const wall = $('wall'), log = $('log'), typingSlot = $('typing-slot'), statusEl = $('status');
+const startEl = $('start'), pill = $('new-pill'), pinned = $('pinned');
+const composer = $('composer'), fieldText = $('field-text'), field = $('field'), placeholder = $('placeholder'), sendBtn = $('send');
+const playBtn = $('play'), countEl = $('count'), progressEl = $('progress');
+const W = new Waiter();
+let idx = 0, speed = 1, runId = 0, loopActive = false, playing = false, ff = 0;
+let shown = 0, lastMsg = null, lastSender = null, following = true, unseen = 0, userTouch = 0;
+
+const wait = ms => (ff > 0 ? Promise.resolve() : W.wait(ms / speed));
+const scrollMode = () => (reduce ? 'auto' : 'smooth');
+
+let quickNext = false;
+function readPause(m) {
+  if (!lastMsg) return 500;
+  if (quickNext) { quickNext = false; return 800; }
+  return clamp(450 + words(lastMsg) * 190, 600, 40000);
+}
+function typeTime(m, own) {
+  if (m.md && m.md.type === 'vnote') return 2400;
+  const L = plain(m.x).length;
+  return own ? clamp(450 + L * 16, 650, 3600) : clamp(700 + L * 22, 1000, 4800);
+}
+
+/* ---------- Rendering ---------- */
+const TICK = '<span class="tick" aria-hidden="true"><svg width="16" height="11" viewBox="0 0 16 11"><path d="M1 5.9l3 3L10.2 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path class="second" d="M6.4 8.4l.5.5L13.2 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+
+function tile(item, cls, kind) {
+  const m = MEDIA[item.key];
+  if (m && m.src) {
+    const dims = m.w ? ` width="${m.w}" height="${m.h}"` : '';
+    if (kind === 'Video') return `<div class="media real ${cls}"><video src="${esc(m.src)}"${m.poster ? ` poster="${esc(m.poster)}"` : ''}${dims} muted playsinline controls preload="metadata" aria-label="${esc(item.desc || 'Video')}" onerror="this.parentNode.classList.add('missing')"></video><span class="m-desc">${esc(item.desc || '')}</span></div>`;
+    return `<a class="media real ${cls}" href="${esc(m.src)}" target="_blank" rel="noopener"><img src="${esc(m.src)}"${dims} alt="${esc(item.desc || '')}" loading="lazy" onerror="this.parentNode.classList.add('missing')"><span class="m-desc">${esc(item.desc || '')}</span></a>`;
+  }
+  const extra = kind === 'Video' ? `<span class="m-play" aria-hidden="true"></span><span class="m-dur">${esc(item.dur || '')}</span>` : '';
+  return `<div class="media ${cls}${kind === 'Video' ? ' video' : ''}" role="img" aria-label="${kind}: ${esc(item.desc)}"><span class="m-kind" aria-hidden="true">${kind}</span>${extra}<span class="m-desc" aria-hidden="true">${esc(item.desc)}</span></div>`;
+}
+function mediaHTML(md) {
+  if (md.type === 'photo') return tile(md, md.shape || 'tall', 'Photo');
+  if (md.type === 'video') return tile(md, md.shape || 'tall', 'Video');
+  if (md.type === 'vnote') {
+    const v = MEDIA[md.key];
+    const dur = md.dur ? `<span class="m-dur">${md.dur}</span>` : '';
+    if (v && v.src) {
+      return `<div class="vnote real"><video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ''} playsinline preload="metadata" onerror="this.parentNode.classList.add('missing')"></video><button class="vn-btn" type="button" aria-label="Play video note${md.dur ? ', ' + md.dur : ''}"><span class="m-play" aria-hidden="true"></span></button>${dur}</div>`;
+    }
+    return `<div class="vnote" role="img" aria-label="Video note${md.dur ? ', ' + md.dur : ''}"><span class="m-play" aria-hidden="true"></span>${dur}</div>`;
+  }
+  if (md.type === 'album') {
+    const real = md.items.every(it => MEDIA[it.key] && MEDIA[it.key].src);
+    return `<div class="album${real ? ' real' : ''}">${md.items.map((it, i) => tile(it, !real && i === md.items.length - 1 && md.items.length % 2 ? 'span' : '', 'Photo')).join('')}</div>`;
+  }
+  return '';
+}
+function rowHTML(m) {
+  const out = m.s === 'c';
+  let h = `<span class="sr">${NAMES[m.s]}:</span>`;
+  if (m.r) {
+    const q = byId[m.r];
+    const qt = q.x ? plain(q.x) : 'Photo';
+    h += `<button class="quote q-${q.s}" type="button" data-target="${q.id}"><span class="sr">Replying to </span><span class="q-name">${NAMES[q.s]}</span><span class="q-text">${esc(qt)}</span></button>`;
+  }
+  if (m.link) h += `<a class="preview" href="${esc(m.link.url)}" target="_blank" rel="noopener"><span class="p-title">${esc(m.link.title)}</span><span class="p-domain">${esc(m.link.domain)}</span></a>`;
+  if (m.md) h += mediaHTML(m.md);
+  const metaW = (out ? 70 : 52) + (m.ed ? 40 : 0);
+  if (m.x) h += `<span class="text">${fmt(m.x)}<span class="spacer" style="--meta-w:${metaW}px"></span></span>`;
+  h += `<span class="meta">${m.ed ? '<span>Edited</span>' : ''}<time datetime="${isoOf(m)}">${m.t}</time>${out ? TICK : ''}</span>`;
+  const cls = m.md && m.md.type === 'vnote' ? ' bare' : (!m.x ? ' media-only' : '');
+  return `<div class="bubble${cls}">${h}</div>`;
+}
+function rowOf(id) { return log.querySelector(`[data-id="${id}"]`); }
+
+function append(m, instant) {
+  if (rowOf(m.id)) return null;
+  const row = document.createElement('div');
+  const first = lastSender !== m.s;
+  row.className = `row ${m.s === 'c' ? 'out' : 'in'}${first ? ' first' : ''}${instant || reduce ? '' : ' enter'}`;
+  row.dataset.id = m.id;
+  row.innerHTML = rowHTML(m);
+  log.appendChild(row);
+  lastSender = m.s; lastMsg = m; shown++;
+  if (ff > 0) ff = 0;
+  const tick = row.querySelector('.tick');
+  if (tick) {
+    if (instant) tick.classList.add('read');
+    else { tick.classList.add('sent'); setTimeout(() => tick.classList.remove('sent'), 450); }
+  }
+  updateCount();
+  if (!instant) { setStatus(null); afterAppend(row); }
+  return row;
+}
+function addChip(label, kind, instant) {
+  const row = document.createElement('div');
+  row.className = 'chip-row';
+  row.innerHTML = `<span class="chip ${kind}">${esc(label)}</span>`;
+  log.appendChild(row);
+  lastSender = null;
+  if (!instant) afterAppend(row);
+}
+function addReaction(m, instant) {
+  const row = rowOf(m.id);
+  if (!row || row.querySelector('.react')) return;
+  const r = document.createElement('span');
+  r.className = `react${instant || reduce ? '' : ' pop'}`;
+  r.textContent = m.re;
+  r.setAttribute('aria-label', `${m.s === 'c' ? 'Daria' : 'Corri'} reacted ${m.re}`);
+  row.querySelector('.bubble').appendChild(r);
+  row.classList.add('has-react');
+  if (!instant && following) wall.scrollTo({ top: wall.scrollHeight, behavior: scrollMode() });
+}
+function showPinned(m) {
+  $('pin-text').textContent = plain(m.x).replace(/\s+/g, ' ');
+  pinned.dataset.target = m.id;
+  pinned.hidden = false;
+}
+function markRead() { log.querySelectorAll('.tick:not(.read)').forEach(t => { t.classList.remove('sent'); t.classList.add('read'); }); }
+function setStatus(text) {
+  statusEl.classList.toggle('live', !!text);
+  statusEl.textContent = text || (lastMsg ? `In Paris, ${parisTime(lastMsg)}` : 'Paris');
+}
+function showTyping(on) {
+  typingSlot.innerHTML = on ? '<div class="row in"><div class="typing"><i></i><i></i><i></i></div></div>' : '';
+  if (on && following) wall.scrollTo({ top: wall.scrollHeight, behavior: scrollMode() });
+}
+function clearComposer() { fieldText.textContent = ''; placeholder.hidden = false; composer.classList.remove('active'); }
+function updateCount() {
+  countEl.textContent = `${shown} of ${TOTAL}`;
+  progressEl.style.width = `${(shown / TOTAL) * 100}%`;
+}
+function updatePlay() {
+  playBtn.textContent = idx >= EVENTS.length ? 'Replay' : (playing ? 'Pause' : 'Play');
+}
+
+/* ---------- Scrolling ---------- */
+function lastVisible() {
+  const last = log.lastElementChild;
+  if (!last) return true;
+  return wall.scrollTop + wall.clientHeight >= last.offsetTop + 24;
+}
+function afterAppend(row) {
+  if (!following) {
+    unseen++;
+    pill.textContent = unseen === 1 ? '1 new message' : `${unseen} new messages`;
+    pill.hidden = false;
+    return;
+  }
+  const tall = row.offsetHeight > wall.clientHeight * 0.65;
+  wall.scrollTo({ top: tall ? row.offsetTop - 12 : wall.scrollHeight, behavior: scrollMode() });
+}
+function hidePill() { unseen = 0; pill.hidden = true; }
+['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(e => wall.addEventListener(e, () => { userTouch = performance.now(); }, { passive: true }));
+wall.addEventListener('scroll', () => {
+  if (performance.now() - userTouch > 1500) return;
+  following = lastVisible();
+  if (following) hidePill();
+}, { passive: true });
+pill.addEventListener('click', () => {
+  following = true; hidePill();
+  wall.scrollTo({ top: wall.scrollHeight, behavior: scrollMode() });
+});
+
+/* Video notes: tap the circle to play with sound, tap again to pause; a ring tracks progress. */
+log.addEventListener('click', e => {
+  const note = e.target.closest('.vnote.real');
+  if (!note) return;
+  const v = note.querySelector('video');
+  if (v.paused) {
+    log.querySelectorAll('.vnote.real video').forEach(o => { if (o !== v) o.pause(); });
+    v.play().catch(() => {});
+  } else {
+    v.pause();
+  }
+});
+['play', 'pause', 'ended', 'timeupdate'].forEach(type => log.addEventListener(type, e => {
+  const v = e.target;
+  const note = v.closest && v.closest('.vnote.real');
+  if (!note) return;
+  const btn = note.querySelector('.vn-btn');
+  if (type === 'play') { note.classList.add('playing'); btn.setAttribute('aria-label', 'Pause video note'); }
+  if (type === 'pause' || type === 'ended') { note.classList.remove('playing'); btn.setAttribute('aria-label', 'Play video note'); }
+  if (type === 'ended') { v.currentTime = 0; note.style.setProperty('--p', 0); }
+  if (type === 'timeupdate' && v.duration) note.style.setProperty('--p', v.currentTime / v.duration);
+}, true));
+
+function flash(row) {
+  row.classList.remove('flash');
+  void row.offsetWidth;
+  row.classList.add('flash');
+  setTimeout(() => row.classList.remove('flash'), 2000);
+}
+function scrollToRow(id) {
+  const row = rowOf(id);
+  if (!row) return;
+  following = false;
+  const top = Math.max(0, row.offsetTop - 16);
+  const far = Math.abs(top - wall.scrollTop) > wall.clientHeight * 2;
+  wall.scrollTo({ top, behavior: far ? 'auto' : scrollMode() });
+  flash(row);
+}
+log.addEventListener('click', e => {
+  const q = e.target.closest('.quote');
+  if (q) scrollToRow(q.dataset.target);
+});
+pinned.addEventListener('click', () => scrollToRow(pinned.dataset.target));
+
+/* ---------- Playback ---------- */
+async function typeComposer(m, my) {
+  const txt = plain(m.x);
+  composer.classList.add('active');
+  placeholder.hidden = true;
+  let raf = 0;
+  const render = () => {
+    fieldText.textContent = txt.slice(0, Math.round(txt.length * W.progress()));
+    field.scrollTop = field.scrollHeight;
+    raf = requestAnimationFrame(render);
+  };
+  if (reduce) fieldText.textContent = txt;
+  const done = wait(typeTime(m, true));
+  if (!reduce && ff === 0) raf = requestAnimationFrame(render);
+  await done;
+  cancelAnimationFrame(raf);
+  if (my !== runId) return;
+  sendBtn.classList.add('pulse');
+  setTimeout(() => sendBtn.classList.remove('pulse'), 140);
+  clearComposer();
+}
+
+async function step(ev, my) {
+  if (ev.k === 'day' || ev.k === 'gap') {
+    await wait(idx === 0 ? 250 : (ev.k === 'day' ? 1100 : 900));
+    if (my !== runId) return;
+    addChip(ev.label, ev.k);
+    return;
+  }
+  const m = ev.m;
+  if (ev.k === 'pin') {
+    await wait(700);
+    if (my !== runId) return;
+    addChip('Daria pinned a message', 'sys');
+    showPinned(byId[m.target]);
+    return;
+  }
+  await wait(readPause(m));
+  if (my !== runId) return;
+  if (m.s === 'd') {
+    markRead();
+    const vnote = m.md && m.md.type === 'vnote';
+    if (!m.md || vnote) {
+      setStatus(vnote ? 'recording video…' : 'typing…');
+      showTyping(true);
+      await wait(typeTime(m));
+      if (my !== runId) return;
+      showTyping(false);
+    } else {
+      await wait(900);
+      if (my !== runId) return;
+    }
+    append(m);
+    if (m.re) { await wait(900); if (my !== runId) return; addReaction(m); }
+  } else {
+    if (m.md) { await wait(800); if (my !== runId) return; }
+    else { await typeComposer(m, my); if (my !== runId) return; }
+    append(m);
+    if (m.re) { await wait(1000); if (my !== runId) return; markRead(); addReaction(m); }
+  }
+}
+
+async function run() {
+  const my = ++runId;
+  loopActive = true;
+  while (idx < EVENTS.length) {
+    await step(EVENTS[idx], my);
+    if (my !== runId) return;
+    idx++;
+  }
+  loopActive = false;
+  playing = false;
+  W.pause();
+  markRead();
+  setStatus(null);
+  updatePlay();
+}
+
+function begin() { startEl.hidden = true; }
+function play() {
+  if (idx >= EVENTS.length) { replay(); return; }
+  begin();
+  playing = true;
+  W.resume();
+  if (!loopActive) {
+    following = lastVisible();
+    if (following) hidePill();
+    run();
+  }
+  updatePlay();
+}
+function quietly(fn) {
+  log.setAttribute('aria-live', 'off');
+  fn();
+  setTimeout(() => log.setAttribute('aria-live', 'polite'), 0);
+}
+function pause() { playing = false; W.pause(); updatePlay(); }
+function stopLoop() {
+  runId++;
+  W.flush();
+  loopActive = false; ff = 0; playing = false;
+  W.pause();
+  showTyping(false); clearComposer();
+}
+function renderInstant(ev) {
+  if (ev.k === 'day' || ev.k === 'gap') addChip(ev.label, ev.k, true);
+  else if (ev.k === 'pin') { addChip('Daria pinned a message', 'sys', true); showPinned(byId[ev.m.target]); }
+  else { append(ev.m, true); if (ev.m.re) addReaction(ev.m, true); }
+}
+function showAll() {
+  begin(); stopLoop();
+  const keep = wall.scrollTop;
+  quietly(() => { while (idx < EVENTS.length) { renderInstant(EVENTS[idx]); idx++; } });
+  markRead(); setStatus(null); updatePlay(); hidePill();
+  wall.scrollTop = keep;
+  following = false;
+}
+function jumpTo(id) {
+  if (!rowOf(id)) {
+    begin(); stopLoop();
+    quietly(() => {
+      while (idx < EVENTS.length) {
+        const ev = EVENTS[idx];
+        renderInstant(ev);
+        idx++;
+        if (ev.k === 'msg' && ev.m.id === id) break;
+      }
+    });
+    quickNext = true;
+    markRead(); setStatus(null); updatePlay(); hidePill();
+  }
+  $('chat').scrollIntoView({ behavior: scrollMode(), block: 'start' });
+  scrollToRow(id);
+}
+function replay() {
+  stopLoop();
+  idx = 0; shown = 0; lastMsg = null; lastSender = null; following = true; quickNext = false;
+  log.innerHTML = ''; pinned.hidden = true; hidePill(); setStatus(null); updateCount();
+  wall.scrollTop = 0;
+  play();
+}
+function next() {
+  if (idx >= EVENTS.length) return;
+  begin();
+  following = true; hidePill();
+  ff = 1;
+  if (!loopActive) run(); else W.flush();
+}
+
+playBtn.addEventListener('click', () => (playing ? pause() : play()));
+$('start-play').addEventListener('click', play);
+$('start-all').addEventListener('click', showAll);
+$('all').addEventListener('click', showAll);
+$('next').addEventListener('click', next);
+document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+  const s = Number(b.dataset.speed);
+  if (s === speed) return;
+  W.scale(speed / s);
+  speed = s;
+  document.querySelectorAll('[data-speed]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+}));
+document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => jumpTo(b.dataset.jump)));
+
+updateCount();
+updatePlay();
+})();
+</script>
+</body>
+</html>
