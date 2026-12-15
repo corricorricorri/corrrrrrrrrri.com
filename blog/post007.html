@@ -185,6 +185,34 @@
 .jump { appearance: none; border: 0; background: none; padding: 0; margin-top: .15rem; color: var(--accent); font: inherit; font-size: .875rem; cursor: pointer; }
 .jump:hover { text-decoration: underline; text-underline-offset: .2em; }
 
+/* Playlist: the song list is in the site's type; the player is Spotify's own compact embed */
+.playlist { margin: 0 0 1rem; }
+.post-body .pl-about { margin: 0 0 1rem; }
+.pl-player { position: relative; display: grid; place-items: center; height: 80px; margin: 0 0 .75rem; border-radius: 12px; overflow: hidden; background: var(--rule); }
+.pl-player iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 12px; }
+.pl-wait { color: var(--muted); font-size: .875rem; }
+.post-body .pl-tracks { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
+.post-body .pl-tracks li { margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.pl-tracks:not(.open) .pl-track.extra { display: none; }
+.pl-row { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto; gap: .25rem .75rem; align-items: baseline; width: 100%; padding: .7rem 0 .75rem; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.pl-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pl-num, .pl-dur { color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.pl-dur { padding-left: .5rem; }
+.pl-title { display: block; line-height: 1.45; }
+.pl-artist { display: block; margin-top: .1rem; color: var(--muted); font-size: .875rem; line-height: 1.5; }
+.pl-row:hover .pl-title, .pl-row.current .pl-title, .pl-row.current .pl-num { color: var(--accent); }
+.pl-eq { display: none; gap: 2px; align-items: flex-end; height: .75rem; }
+.pl-eq i { width: 3px; height: 40%; background: var(--accent); animation: pl-eq .9s ease-in-out infinite; }
+.pl-eq i:nth-child(2) { animation-delay: -.3s; }
+.pl-eq i:nth-child(3) { animation-delay: -.6s; }
+@keyframes pl-eq { 0%, 100% { height: 30%; } 50% { height: 100%; } }
+.pl-row.playing .pl-n { display: none; }
+.pl-row.playing .pl-eq { display: inline-flex; }
+.pl-more { appearance: none; border: 0; background: none; padding: .7rem 0 0; color: var(--accent); font: inherit; font-size: .9375rem; cursor: pointer; }
+.pl-more:hover { text-decoration: underline; text-underline-offset: .2em; }
+.post-body .pl-note { margin: .6rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .pl-eq i { animation: none; height: 70%; } .pl-eq i:nth-child(2) { height: 100%; } }
+
 @media (prefers-reduced-motion: reduce) { .chat *, .chat *::before, .chat *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
@@ -266,6 +294,16 @@
           <button id="all" type="button">Show all</button>
           <span class="count" id="count">0 of 144</span>
         </div>
+      </div>
+
+      <h2 id="playlist">Playlist</h2>
+      <div class="playlist" id="playlist-block">
+        <p class="pl-about"><a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX" target="_blank" rel="noopener">Digital Dash Archive</a>, a playlist by ohmadash: <span class="pl-length">21 songs, 1 hr 17 min</span>. Choose a song and it plays here.</p>
+        <div class="pl-player"><span class="pl-wait">Loading the Spotify player…</span></div>
+        <ol class="pl-tracks" aria-label="Songs"></ol>
+        <button class="pl-more" type="button" aria-expanded="false">Show all 21 songs »</button>
+        <p class="pl-note">If you’re signed out of Spotify, you’ll hear 30-second previews.</p>
+        <noscript><p><a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX">Listen to Digital Dash Archive on Spotify »</a></p></noscript>
       </div>
 
       <h2>Index</h2>
@@ -928,6 +966,126 @@ document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click'
 
 updateCount();
 updatePlay();
+})();
+</script>
+<script>
+/* Playlist: the list plays each song in Spotify's compact player (Spotify iFrame API), and moves to the next song when one ends. */
+(() => {
+'use strict';
+const TRACKS = [["Money Man (feat. A$AP Rocky, A$AP Nast & Yung Lord)", "A$AP Mob, A$AP Rocky, A$AP NAST, Yung Lord", 212, "0foRpYmPs9PHIAMyXa5bTc"], ["FYBR (First Year Being Rich) (feat. A$AP Twelvyy, A$AP Rocky, A$AP Ant, A$AP Ferg, KEY! & Playboi Carti)", "A$AP Mob, A$AP Twelvyy, A$AP Rocky, A$AP ANT, A$AP Ferg, KEY!, Playboi Carti", 212, "1jNrotshHZUS2wj7MU6Lw9"], ["I'll Take Care of You (feat. Yebba)", "Tyler, The Creator, Yebba", 201, "4waPZF96vX1Oz5pzH6dB0h"], ["B's On The Table (feat. 21 Savage)", "Drake, 21 Savage", 138, "4ygJHbpMGwZknVFaRikdFr"], ["Zombies", "Travis Scott", 254, "6Gj8DibSTKIKn9uu2nEzbp"], ["Let's Get Back", "Don Toliver", 126, "0nYZvrBhLzMN4PC6VMOM1K"], ["California Girls", "Future", 150, "5Rv0O0Bv90IqC97T68zesG"], ["Ok Alright (feat. ScHoolboy Q)", "Travis Scott, ScHoolboy Q", 418, "0MRZ9nMoLc7qQ8Nhovv8C8"], ["Boom Bap", "MiyaGi & Endspiel, TumaniYO", 191, "2VxtN98EvAzPV7RPTNy47I"], ["Call My Bluff", "Pusha T", 168, "1oFYibU1RzB4OKE5iI3SyR"], ["RHYNO (from GTAVI: The Album)", "Travis Scott, Grand Theft Auto VI", 180, "2QrLrUqdSg5njDVEqq5QFp"], ["10 AM IN LAGOS", "Paxslim", 160, "2HYNj3EFcdXWtEK8REIxVR"], ["Sagittarius", "88GLAM", 133, "5cu1GORmCYOnjYbDYt9itn"], ["Green Eyes", "Erykah Badu", 605, "6qvtiA4wQQliK6K7oRdovk"], ["Otis", "JAŸ-Z, Kanye West, Otis Redding", 178, "14I61w6cyYUHiV2n28IYdP"], ["4loko", "z4ne", 134, "7ar8EY3NVcGj2i5vsX2jSM"], ["Put That On My Set (feat. A$AP Rocky & Skepta)", "A$AP Mob, A$AP Rocky, Skepta", 201, "2kwxN1whHc0YR0cBHR5iOi"], ["Rap Saved Me (feat. Quavo)", "21 Savage, Offset, Metro Boomin, Quavo", 258, "0tdCy39PgWN8LFWu34ORn3"], ["Digital Dash", "Drake, Future", 231, "0GR7iJLhj80KD5LkA14ZRn"], ["AND THEN YOU PRAY FOR ME", "Westside Gunn, KayCyy", 212, "4Nw8Ilg95SSAzMWwnBDos0"], ["The Narcissist", "Dean Blunt, Inga Copeland", 247, "5zlrBXbVh4LdCC4Ekj8EtI"]]; /* [title, artists, seconds, Spotify track ID] */
+const SHOWN = 8;
+const root = document.getElementById('playlist-block');
+if (!root) return;
+const list = root.querySelector('.pl-tracks'), more = root.querySelector('.pl-more'), mount = root.querySelector('.pl-player');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const uriOf = i => 'spotify:track:' + TRACKS[i][3];
+const embedSrc = i => `https://open.spotify.com/embed/track/${TRACKS[i][3]}?utm_source=generator`;
+
+list.innerHTML = TRACKS.map((t, i) => `<li class="pl-track${i >= SHOWN ? ' extra' : ''}"><button class="pl-row" type="button" data-i="${i}"><span class="pl-num" aria-hidden="true"><span class="pl-n">${i + 1}</span><span class="pl-eq"><i></i><i></i><i></i></span></span><span class="pl-main"><span class="pl-title">${esc(t[0])}</span><span class="pl-artist">${esc(t[1])}</span></span><span class="pl-dur" aria-hidden="true">${mmss(t[2])}</span></button></li>`).join('');
+const label = n => `Show all ${n} songs »`;
+if (TRACKS.length <= SHOWN) more.hidden = true;
+more.addEventListener('click', () => {
+  const open = list.classList.toggle('open');
+  more.setAttribute('aria-expanded', String(open));
+  more.textContent = open ? 'Show fewer' : label(TRACKS.length);
+});
+
+let ctl = null, frame = null, requested = false;
+let cur = 0, wanted = -1, playing = false, wasPlaying = false, pendingPlay = false, lastPos = 0, lastDur = 0;
+
+function mark() {
+  const live = !!(ctl || frame);
+  list.querySelectorAll('.pl-row').forEach((b, i) => {
+    const on = live && i === cur;
+    b.classList.toggle('current', on);
+    b.classList.toggle('playing', on && playing);
+    if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+    b.setAttribute('aria-label', `${on && playing ? 'Pause' : 'Play'} ${TRACKS[i][0]} by ${TRACKS[i][1]}`);
+  });
+}
+function load(i, autoplay) {
+  cur = i; playing = false; wasPlaying = false; lastPos = 0; lastDur = 0;
+  pendingPlay = !!autoplay;
+  if (ctl) ctl.loadUri(uriOf(i));
+  else if (frame) { frame.src = embedSrc(i); pendingPlay = false; }
+  else { wanted = i; request(); }
+  mark();
+}
+function attach(c, first) {
+  ctl = c;
+  c.addListener('ready', () => {
+    if (pendingPlay) { pendingPlay = false; try { c.play(); } catch (err) { /* the reader can press play in the player */ } }
+  });
+  c.addListener('playback_update', e => {
+    const d = (e && e.data) || {};
+    const pos = Number(d.position) || 0, dur = Number(d.duration) || 0;
+    const ended = !!d.isPaused && wasPlaying && lastDur > 0 && lastPos >= lastDur - 2000;
+    if (!d.isPaused) wasPlaying = true;
+    playing = !d.isPaused;
+    lastPos = pos;
+    if (dur) lastDur = dur;
+    if (ended && cur + 1 < TRACKS.length) { load(cur + 1, true); return; }
+    if (ended) { playing = false; wasPlaying = false; }
+    mark();
+  });
+  if (wanted >= 0 && wanted !== first) { const w = wanted; wanted = -1; load(w, pendingPlay); }
+  wanted = -1;
+  mark();
+}
+function fallback() {
+  if (ctl || frame) return;
+  if (wanted >= 0) { cur = wanted; wanted = -1; }
+  frame = document.createElement('iframe');
+  frame.title = 'Spotify player';
+  frame.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+  frame.src = embedSrc(cur);
+  mount.replaceChildren(frame);
+  mark();
+}
+function request() {
+  if (requested) return;
+  requested = true;
+  const prev = window.onSpotifyIframeApiReady;
+  window.onSpotifyIframeApiReady = api => {
+    if (typeof prev === 'function') { try { prev(api); } catch (err) { /* another embed's handler */ } }
+    if (frame) return;
+    const first = wanted >= 0 ? wanted : cur;
+    cur = first;
+    const el = document.createElement('div');
+    mount.replaceChildren(el);
+    api.createController(el, { uri: uriOf(first), width: '100%', height: 80 }, c => attach(c, first));
+  };
+  const s = document.createElement('script');
+  s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+  s.async = true;
+  s.onerror = fallback;
+  document.body.appendChild(s);
+  setTimeout(() => { if (!ctl) fallback(); }, 12000);
+}
+
+list.addEventListener('click', e => {
+  const b = e.target.closest('.pl-row');
+  if (!b) return;
+  const i = Number(b.dataset.i);
+  if (ctl && i === cur) {
+    if (typeof ctl.togglePlay === 'function') ctl.togglePlay();
+    else if (playing) ctl.pause(); else ctl.resume();
+    return;
+  }
+  load(i, true);
+});
+
+/* Load Spotify only when the playlist comes near the screen. */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    if (entries.some(x => x.isIntersecting)) { io.disconnect(); request(); }
+  }, { rootMargin: '600px 0px' });
+  io.observe(root);
+} else {
+  request();
+}
+mark();
 })();
 </script>
 </body>
