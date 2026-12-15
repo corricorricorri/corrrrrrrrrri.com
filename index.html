@@ -1,151 +1,1204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CAD | Blog</title>
-  <meta name="description" content="Blog by Corri: Curatorial Practice &amp; Design Consultancy.">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/js/site.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>asciicap</title>
+<link rel="icon" href="favicon.ico?v=2" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<meta property="og:type" content="website">
+<meta property="og:title" content="asciicap">
+<meta property="og:url" content="https://asciicap.com/">
+<meta property="og:image" content="https://asciicap.com/preview.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="asciicap written in ASCII art">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://asciicap.com/preview.png?v=3">
+<style>
+  /* The picture's own lettering, so it looks the same on every device: just its 15 characters, taken
+     from TeX Gyre Cursor (a Courier design, GUST Font License) and thickened to match a printout */
+  @font-face { font-family: "asciicap type"; src: url(data:font/woff;base64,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) format("woff"); }
+  /* the same letters with the packing built in, so a recording can draw a whole line at once */
+  @font-face { font-family: "asciicap row"; src: url(data:font/woff;base64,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) format("woff"); }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  /* Wherever the browser would use its blue, use the favicon's green: the slider, focus outlines,
+     highlighted text and the tap flash on phones */
+  :root { --green: #33ff33; accent-color: var(--green); -webkit-tap-highlight-color: rgba(51, 255, 51, .35); }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+  ::selection { background: #33ff33; color: #000; }
+  body {
+    margin: 0;
+    padding: 24px 12px;
+    background: #fff;
+    color: #000;
+    font-family: "Courier New", Courier, monospace;
+    text-align: center;
+  }
+  main { max-width: 900px; margin: 0 auto; container-type: inline-size; }
+
+  /* ASCII-art heading: shrinks to fit narrow screens */
+  .title { margin: 0 0 24px; font: inherit; }
+  .title span {
+    display: inline-block;
+    white-space: pre;
+    text-align: left;
+    line-height: 1.15;
+    font-size: min(14.7px, calc(100cqw / (99 * 0.6)));
+  }
+  /* Thick on phones, where the small art would look faint. Computers keep the thin Courier strokes. */
+  @media (pointer: coarse) {
+    .title span { font-weight: bold; -webkit-text-stroke: 0.025em currentColor; }
+  }
+
+  /* The live picture's space. The punched side dots are only drawn on saved photos and clips */
+  .screen { position: relative; min-width: 0; min-height: 50cqw; display: grid; place-items: center; overflow: hidden; }
+  /* Phones: a small circle in the corner of the picture changes between the front and back cameras */
+  #flip { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; }
+  #flip svg { display: block; }
+  @media (pointer: fine), (pointer: none) { #flip { display: none; } }
+  /* Computers: shown while a photo is dragged over the page */
+  .screen.drop { outline: 2px dashed var(--green); outline-offset: -2px; }
+  pre {
+    margin: 0;
+    font-family: inherit;
+    line-height: 1.2;
+    white-space: pre;
+    text-align: left;
+    letter-spacing: 0;
+    font-variant-ligatures: none;
+  }
+  /* The live picture is set tight, like a printout. Must match LINE_HEIGHT and TRACKING below */
+  #ascii.live { font-family: "asciicap type", "Courier New", Courier, monospace; font-synthesis: none;
+                line-height: 1; letter-spacing: -0.11em; padding-right: 0.11em; }
+  /* Date and place sit below the picture */
+  #caption { text-align: center; margin-top: 1em; font-size: 14px; white-space: pre-wrap; }
+
+  dialog {
+    width: min(340px, 86vw);
+    padding: 22px;
+    border: 2px solid #000;
+    background: #fff;
+    color: #000;
+    font-family: "Courier New", Courier, monospace;
+    text-align: center;
+  }
+  dialog::backdrop { background: rgba(255, 255, 255, .8); }
+  dialog label { display: block; }
+  dialog input {
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: 14px;
+    padding: 9px;
+    border: 2px solid #000;
+    border-radius: 0;
+    font: 16px "Courier New", Courier, monospace;
+    text-align: center;
+    caret-color: var(--green);
+  }
+  dialog input:focus { border-color: var(--green); outline: 1px solid var(--green); outline-offset: 0; }
+  /* A name filled in by the browser is normally tinted blue. This can only be painted over. */
+  dialog input:-webkit-autofill { box-shadow: inset 0 0 0 100px #eaffea; -webkit-text-fill-color: #000; }
+
+  .controls { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
+  /* The slider gets its own line, as wide as two buttons, so it is easy to drag */
+  .slider { flex-basis: 100%; min-width: 0; display: flex; justify-content: center; }
+  .slider label { display: flex; align-items: center; gap: 12px; width: 332px; max-width: 100%; }
+  .slider input { flex: 1; min-width: 0; }
+  [hidden] { display: none !important; }
+  button {
+    width: 10em;                  /* every button is the same width */
+    font: bold 16px "Courier New", Courier, monospace;
+    padding: 10px 0;
+    border: 2px solid #000;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .4; cursor: default; }
+  button[value="cancel"], #upload, #last, #close { background: #fff; color: #000; }
+
+  /* A finished photo or clip, shown over the whole page */
+  #viewer { box-sizing: border-box; width: 100%; max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; margin: 0; padding: 16px 12px; border: 0; }
+  #viewer[open] { display: flex; flex-direction: column; align-items: center; }
+  #viewer img, #viewer video { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+  #viewer p { max-width: 340px; margin: 10px 0 0; font-size: 13px; text-wrap: balance; }
+  #viewer .controls { margin-top: 12px; }
+  /* Phones: smaller lettering and taller buttons. In the pop-ups each button is a third of the screen,
+     so they all still match */
+  @media (pointer: coarse) and (max-width: 540px) {
+    .controls { gap: 8px; }
+    button { width: calc((100vw - 42px) / 3); padding: 13px 0; font-size: min(16px, 3.4vw); white-space: nowrap; }
+  }
+  /* Phones: the page's own buttons are two rows of two, all the same size. The rows are as wide as the
+     picture above them and the slider below, so everything lines up. View photo, once there is one,
+     takes a full row underneath */
+  @media (pointer: coarse) {
+    main > .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    main > .controls button { width: 100%; }
+    main > .controls #last, main > .controls .slider { grid-column: 1 / -1; }
+    .slider label { width: 100%; }
+    .slider input { margin: 0; }
+  }
+  /* Four buttons do not fit across a phone, so they sit two by two */
+  @media (pointer: coarse) and (max-width: 689px) {
+    #viewer .controls.four { display: grid; grid-template-columns: auto auto; justify-content: center; }
+  }
+  @media (pointer: coarse) and (max-width: 540px) {
+    #viewer .controls.four button { width: calc((100vw - 34px) / 2); }
+  }
+  #status { min-height: 1.4em; margin: 14px 0 0; }
+  /* The feed of approved photos, three across like a profile grid */
+  #feed { margin: 28px 0 0; }
+  #feed h2 { margin: 0 0 12px; font-size: 16px; font-weight: normal; }
+  #feed p { margin: 0; font-size: 13px; }
+  #grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  #grid button { width: 100%; min-width: 0; padding: 0; border: 1px solid #ddd; background: #fff; }
+  #grid canvas { display: block; width: 100%; height: auto; }
+  footer { font-size: 13px; margin: 28px 0 0; }
+  footer a { color: inherit; text-decoration: none; }
+  .permissions { margin-top: 10px; font-size: 11px; }
+  .permissions summary { display: inline-block; text-decoration: underline; cursor: pointer; list-style: none; }
+  .permissions summary::-webkit-details-marker { display: none; }
+  .permissions p { max-width: 470px; margin: 8px auto 0; text-wrap: balance; }
+</style>
 </head>
 <body>
-
-<header class="site-header">
-  <a class="wordmark" href="/" aria-label="CAD, home"></a>
-  <nav class="site-nav" aria-label="Main">
-    <a href="/" aria-current="page">Blog</a>
-    <a href="/writing.html">Writing</a>
-    <a href="/about.html">About</a>
-    <a href="/library.html">Library</a>
-    <button class="theme-toggle" type="button">Dark</button>
-    <a class="search-link" href="/search.html" aria-label="Search"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
-  </nav>
-</header>
-
 <main>
+  <h1 class="title" aria-label="asciicap"><span aria-hidden="true">      .o.        .oooooo..o   .oooooo.   ooooo ooooo        .oooooo.         .o.       ooooooooo.
+     .888.      d8P'    `Y8  d8P'  `Y8b  `888' `888'       d8P'  `Y8b       .888.      `888   `Y88.
+    .8"888.     Y88bo.      888           888   888       888              .8"888.      888   .d88'
+   .8' `888.     `"Y8888o.  888           888   888       888             .8' `888.     888ooo88P'
+  .88ooo8888.        `"Y88b 888           888   888       888            .88ooo8888.    888
+ .8'     `888.  oo     .d8P `88b    ooo   888   888       `88b    ooo   .8'     `888.   888
+o88o     o8888o 8""88888P'   `Y8bood8P'  o888o o888o       `Y8bood8P'  o88o     o8888o o888o</span></h1>
 
-  <!-- Newest first. Copy one <article> block per new post. -->
+  <div class="screen" id="screen">
+    <pre id="ascii" role="img" aria-label="Live ASCII view of your webcam">[ camera is off ]</pre>
+    <button id="flip" type="button" aria-label="Flip camera" hidden>
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="22" cy="22" r="17" fill="#fff"/>
+        <path d="M14.27 19.93A8 8 0 0 1 26.00 15.07M29.73 24.07A8 8 0 0 1 18.00 28.93"/>
+        <path fill="#000" stroke-width="1" d="M28.36 12.91L29.25 18.62L23.64 17.23ZM15.64 31.09L14.75 25.38L20.36 26.77Z"/>
+      </svg>
+    </button>
+  </div>
+  <pre id="caption"></pre>
 
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post007.html">007. Daria Zvereva, Stop Playing Architecture</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene &amp; Daria Zvereva</span>
-      <time datetime="2026-12-15">December 15, 2026</time>
+  <div class="controls">
+    <button id="toggle" type="button">Start camera</button>
+    <button id="snap" type="button" disabled>Capture</button>
+    <button id="record" type="button" disabled>Record 10s</button>
+    <button id="upload" type="button">Upload photo</button>
+    <input id="file" type="file" accept="image/*" hidden>
+    <button id="last" type="button" hidden>View photo</button>
+    <div class="slider">
+      <label>Detail <input id="detail" type="range" min="50" max="180" value="83"></label>
     </div>
-    <a class="entry-image" href="/blog/post007.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post007.jpg" alt="" width="900" height="600" loading="lazy" style="object-position: 50% 30%">
-    </a>
-    <div class="entry-excerpt">
-      <p>It’s a Monday afternoon here in Texas, and I’d agreed earlier in the week to hit up my colleague and URL homie, Daria Zvereva. It was about 21:13 in Paris when my “yoooo” landed, and she answered with a photo of her lock screen: the steel back of a watch engraved Live &amp; Prosper, Travis Scott playing underneath. Shawty was working two jobs. I have wanted to do a guest post like this for a while, but I’d ghosted her for six months prior, and she made sure I remembered. Her terms were as such: we do it tomorrow, or we don’t do it. Sometimes you need that.</p>
-      <p>For the newcomers: Daria is an architect, curator and researcher who’s actively trying to outgrow the first of those titles. She did almost four years at OMA/AMO, capped off by Countryside: A Place to Live, Not to Leave, which took over some 60 classrooms of Doha’s first boys’ school. Since then it’s been a traveling pavilion for ASICS with CLOUD, mountains of soil and rock and an off-road track in Milan, Gucci’s architectural identity with SUB in Berlin, and a French visa granted for “international reputation.” When the visa came through, she moved to Paris, and a week later she was working with 2050+ on Re{form}, the John Galliano pop-up for Zara. Her stance is blunt: architecture deals in potential, and she doesn’t believe in potential. <a class="read-more" href="/blog/post007.html">Read more »</a></p>
-    </div>
-  </article>
+  </div>
+  <p id="status" role="status"></p>
 
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post006.html">006. In Defense of Bad Art</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene</span>
-      <time datetime="2026-12-02">December 2, 2026</time>
-    </div>
-    <a class="entry-image" href="/blog/post006.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post006.jpg" alt="" width="900" height="600" loading="lazy" style="object-position: 50% 31%">
-    </a>
-    <div class="entry-excerpt">
-      <p>Whenever I talk to a young or emerging artist, one of the first things I ask is, “What are you hoping to achieve with your art?” They tell me about their career aspirations, where they want to show, or what they want people to understand about them and their work. But most often, they say they want to make “better” work.</p>
-      <p>I put “better” in quotes because that’s exactly what it is: a quote. There’s little real measurement in critiquing art, and even less in calling something “better” or “good.” Audiences expect that verdict too, and as curators, we’re trusted to tell them what’s worth their time. <a class="read-more" href="/blog/post006.html">Read more »</a></p>
-    </div>
-  </article>
-
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post005.html">005. No Ghost, Just a Shell</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene</span>
-      <time datetime="2026-08-31">August 31, 2026</time>
-    </div>
-    <a class="entry-image" href="/blog/post005.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post005.jpg" alt="" width="900" height="600" loading="lazy">
-    </a>
-    <div class="entry-excerpt">
-      <p>I have never been someone known for their consistency, as evidenced by my apparent lack of posts -- but hey, we’re here now. Lately, I’ve been going over tons of ideas in my head and what to do with them all. Is it better to dump them as IG stories, sniff around for some kind of publicized work, or just blog about it? I don’t consider myself one of those people with “posting anxiety” or whatever, but as I think of what to write about, I wind up grappling with the time-old question of <strong><em>why</em></strong> I want to tell anyone this in the first place.</p>
-      <p>And I think that question has become harder to answer because the internet has made every thought feel like it needs to become something. A thought can just be a thought. An observation can stay in your notes app. You can have an opinion and, incredibly, keep it to yourself. But once you put something online, it suddenly becomes <strong><em>content</em></strong>, and now we have to decide what kind of content it is. Is this a post? Is it an article? Is it a take? Is it a thread? Is it worth putting on Stories? Does it need a photo? Do I need to make a carousel? Should I wait until I have something more substantial to say? <a class="read-more" href="/blog/post005.html">Read more »</a></p>
-    </div>
-  </article>
-
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post004.html">004. In Focus: Best Art I’ve Seen This Week</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene</span>
-      <time datetime="2026-04-06">April 6, 2026</time>
-    </div>
-    <a class="entry-image" href="/blog/post004.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post004.jpg" alt="" width="900" height="600" loading="lazy">
-    </a>
-    <div class="entry-excerpt">
-      <p>Today's post is about a question I get a lot from people: <strong>“What art are you into right now?”</strong> It's a good question, <em>and I have a lot of answers.</em> So I thought I'd share some of my favorite art things from this week -- and if you're wondering where to find the good stuff, K-Dot said it best: Apparently, this applies to all matters of taste -- but <em>especially</em> dope clothing and art, but I digress… let's get into it!! <a class="read-more" href="/blog/post004.html">Read more »</a></p>
-    </div>
-  </article>
-
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post003.html">003. Out &amp; Back With Tom Sachs</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene</span>
-      <time datetime="2026-03-18">March 18, 2026</time>
-    </div>
-    <a class="entry-image" href="/blog/post003.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post003.jpg" alt="" width="900" height="600" loading="lazy">
-    </a>
-    <div class="entry-excerpt">
-      <p>Tom Sachs pulled up to my favorite neighborhood bookstore, First Light Books, for his SXSW book tour. I showed up early, which was <em>realllllly not my thing</em>, but whatever — felt necessary. The line was shockingly short, maybe twenty-or-so people. No fanfare, no crowds, just a few folks milling around.</p>
-      <p>Tom just walked by, took a quick call on his phone, then went inside. Ten minutes later, he came back out and met a crowd of maybe thirty middle-aged dudes, and suddenly the energy shifted. You could feel it in the air. <a class="read-more" href="/blog/post003.html">Read more »</a></p>
-    </div>
-  </article>
-
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post002.html">002. Rental Family Is Very Important Movie Watching</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene</span>
-      <time datetime="2026-03-12">March 12, 2026</time>
-    </div>
-    <a class="entry-image" href="/blog/post002.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post002.jpg" alt="" width="900" height="600" loading="lazy">
-    </a>
-    <div class="entry-excerpt">
-      <p>I watched <em>Rental Family</em> the other night with almost no expectations. Which, in my experience, is usually the best way to encounter a movie that ends up sticking with you longer than you planned. The premise is simple enough: <strong>In Japan, there are companies that allow you to rent people.</strong> Parents, partners, friends — to temporarily occupy roles in your life.</p>
-      <p>At first it sounds absurd. <em>Maybe even a little bleak.</em> But the more the film unfolds, the more it begins to feel like a strangely honest reflection of how people already live. <strong>Most of us are performing some version of ourselves anyway.</strong> <a class="read-more" href="/blog/post002.html">Read more »</a></p>
-    </div>
-  </article>
-
-  <article class="entry">
-    <h2 class="entry-title"><a href="/blog/post001.html">001. Guide to Living a Non-Performative Life</a></h2>
-    <div class="entry-meta">
-      <span class="author">Corri Greene</span>
-      <time datetime="2026-02-24">February 24, 2026</time>
-    </div>
-    <a class="entry-image" href="/blog/post001.html" tabindex="-1" aria-hidden="true">
-      <img src="/images/previews/post001.jpg" alt="" width="900" height="600" loading="lazy">
-    </a>
-    <div class="entry-excerpt">
-      <p>Monday was a cold one here in Texas. Not just “light jacket” cold either — the kind that actually gives you permission to <em>get dressed.</em> And if you know this state, you know those days are exceedingly rare. Practically sacred. <strong>A legitimate excuse to layer the fuck up.</strong> I finally dug out this M65 jacket I’d been sitting on — waiting for the right moment to pair it with something that <em>truly slaps</em> — like this worn-in red Ralph Lauren button-down I’d thrifted just the day before.</p>
-      <p>The shirt had clearly been through the wash a few too many times. <em>Wayyyyyy too many</em>, if we’re being honest. But all that laundering gave it a perfect, broken-in fade. Lately I’ve been working a bit more amekaji and ivy style into the rotation, which felt like reason enough to finally break in this pair of full-grain leather Allen Edmonds I’d scored for basically nothing at the Goodwill last week. <a class="read-more" href="/blog/post001.html">Read more »</a></p>
-    </div>
-  </article>
-
-  <section class="about-block" aria-labelledby="about-heading">
-    <h2 class="about-title" id="about-heading">About</h2>
-    <p>CAD is the practice of Corri: Curatorial Practice &amp; Design Consultancy. This site is a place for blog posts, interviews and reviews, and notes on what’s in progress.</p>
-    <p class="about-line">Contact: <a href="mailto:studio@corrrrrrrrrri.com">studio@corrrrrrrrrri.com</a></p>
-    <p class="about-line">Instagram: <a href="https://www.instagram.com/corricorricorri/" target="_blank" rel="noopener noreferrer">@corricorricorri</a></p>
+  <section id="feed" aria-labelledby="feedTitle" hidden>
+    <h2 id="feedTitle">[ recent captures ]</h2>
+    <p id="feedEmpty" hidden>No captures yet. Take a photo, then tap Add to&nbsp;feed.</p>
+    <div id="grid"></div>
   </section>
 
+  <footer>
+    Copyright &copy; <a href="https://www.instagram.com/corricorricorri/" target="_blank" rel="noopener">Corri Greene</a>
+    2026. CAD Curatorial and Design. All rights&nbsp;reserved.
+    <details class="permissions">
+      <summary>Permissions</summary>
+      <p>This page asks to use your camera and, if you allow it, your location. Video, photos and clips
+        stay on your device unless you share them. A photo you upload is turned into ASCII in your browser,
+        and the original is never sent anywhere. Your approximate coordinates are sent to BigDataCloud
+        to name your&nbsp;city.</p>
+      <p id="feedTerms" hidden>A photo you add to the feed is saved to the owner's Google Sheet, with the name
+        you typed, the time and your city, and appears publicly on this page. To have it removed, message
+        <a href="https://www.instagram.com/corricorricorri/" target="_blank" rel="noopener">@corricorricorri</a>.</p>
+    </details>
+  </footer>
+
+  <dialog id="nameDialog" aria-labelledby="nameLabel">
+    <form method="dialog" id="nameForm">
+      <label id="nameLabel" for="visitor">Add your name to the printout</label>
+      <input id="visitor" type="text" maxlength="40" autocomplete="name" placeholder="Your name">
+      <div class="controls">
+        <button value="save" id="nameSave">Save</button>
+        <button value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="viewer" aria-label="Printout">
+    <img id="shot" alt="Your ASCII photo" hidden>
+    <video id="reel" playsinline muted loop autoplay controls hidden></video>
+    <p id="holdHint" hidden>You can also press and hold the picture to save it.</p>
+    <p id="instaHint" hidden>Your share menu will open. Choose Instagram, then Story or&nbsp;Post.</p>
+    <p id="addHint" role="status" hidden></p>
+    <div class="controls" id="viewerButtons">
+      <button id="insta" type="button" hidden>Share</button>
+      <button id="save" type="button">Save</button>
+      <button id="add" type="button" hidden>Add to feed</button>
+      <button id="close" type="button">Close</button>
+    </div>
+  </dialog>
+
+  <video id="video" playsinline muted autoplay aria-hidden="true"
+         style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></video>
 </main>
 
-<footer class="site-footer">
-  <div>© 2026 CAD | Curatorial Practice &amp; Design Consultancy</div>
-  <div class="clock" aria-hidden="true"></div>
-</footer>
+<script>
+(() => {
+  // Printed under the visitor's name on every saved photo and clip. Add your website or anything else.
+  const PRINT_INFO = [
+    "CAD Curatorial and Design"
+  ];
 
+  // The web address of the Google Sheet script behind the feed, ending in /exec.
+  // While this is empty the page has no feed and no Add to feed button
+  const FEED_URL = "https://script.google.com/macros/s/AKfycbxft45EVcOsWLP_vdlwgNH3_TfeERZE6G_bBX7Uum735T8qSoCh_suQgfggNAX9bCdE/exec";
+  const FEED_SIZE = 24;         // the most photos the feed shows
+
+  const CLIP_SECONDS = 10;      // length of a recorded clip
+  const CLIP_WIDTH = 1440;      // width of a clip made on a computer. Phones film a 1080 x 1920 Story page
+  const PHOTO_WIDTH = 4320;     // width of a saved photo in pixels, trimmed to fit PHOTO_PIXELS
+  const PHOTO_PIXELS = 16000000;   // older iPhones cannot draw a picture much bigger than this
+  const SAFE_CLIP = 1080, SAFE_PHOTO = 2160;   // widths to fall back to if the big ones fail
+
+  // Lightest to darkest. Edit this string to change the look.
+  const RAMP = " .,:;i1tfLCG08@";
+  const LINE_HEIGHT = 1;        // must match the CSS above
+  const TRACKING = -0.11;       // space between letters, in ems: negative packs them. Must match the CSS above
+  const TYPE = "'asciicap row', 'Courier New', Courier, monospace";      // the picture's lettering, for a canvas
+  const TITLE_EDGE = 0.022;     // weight of the title on a printout: an outline this wide, in ems. 0 is lightest
+  const FRAME_MS = 80;          // 12.5 frames per second, for a slightly choppy printout feel
+  const UPLOAD_WIDTH = 640;     // an uploaded photo is shrunk to the width of the camera's picture
+  const TALLEST = 2.5, WIDEST = 3;   // the longest shapes kept from an upload, as height:width and width:height
+
+  const $ = id => document.getElementById(id);
+  const video = $("video"), out = $("ascii"), screenBox = $("screen");
+  const snapButton = $("snap"), recordButton = $("record"), lastButton = $("last");
+  const viewer = $("viewer"), shot = $("shot"), reel = $("reel"), holdHint = $("holdHint");
+  const instaButton = $("insta"), instaHint = $("instaHint"), instaText = instaHint.textContent;
+  const saveButton = $("save"), addButton = $("add"), addHint = $("addHint");
+  const viewerButtons = $("viewerButtons"), grid = $("grid");
+  const button = $("toggle"), detail = $("detail"), status = $("status");
+  const flipButton = $("flip");
+  const uploadButton = $("upload"), fileInput = $("file");
+  const liveLabel = out.getAttribute("aria-label");
+  const caption = $("caption");
+  const nameDialog = $("nameDialog"), nameForm = $("nameForm"), nameInput = $("visitor");
+  const nameSave = $("nameSave");
+
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+  let stream = null, frameId = 0, lastFrame = 0;
+  let facing = "user";          // the camera in use: "user" is the front one, "environment" the back
+  let switching = false;        // true while changing from one to the other
+  let visit = 0;                // goes up each time the camera is closed, so late answers are dropped
+  let low = 0, high = 255;      // auto-contrast levels
+  let current = "";             // the portrait now on screen
+  let pending = null;           // what to do once the name is entered
+  let holding = false;          // true while a photo that was just taken waits for its name
+  const clip = document.createElement("canvas");   // what gets recorded
+  let recorder = null, countdown = 0, paintClip = null;
+  let clipWidth = matchMedia("(pointer: coarse)").matches ? SAFE_CLIP : CLIP_WIDTH;   // SAFE_CLIP if too big
+  let storyOk = true;           // false once this browser has failed to record on a Story page
+  let making = false;           // true while a photo is being finished
+  let made = null;              // the last finished photo or clip
+  let viewing = null;           // which of those the view is showing: null for one from the feed
+  let place = "";               // "City, Country", once known
+  let still = null;             // an uploaded photo, shown in place of the camera
+  let opening = 0;              // goes up with each new choice, so a slow one cannot replace a newer one
+  let fittedWidth = 0, tallest = 0;     // how tall an uploaded photo may be drawn on screen
+
+  const two = n => String(n).padStart(2, "0");
+  const dateText = d => d.getFullYear() + "-" + two(d.getMonth() + 1) + "-" + two(d.getDate());
+  const timeText = d => two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
+  const fileName = (d, ext) => "ascii-cap-" + dateText(d) + "-" + timeText(d).replace(/:/g, "") + "." + ext;
+
+  // Ask the browser where we are, then look up the city and country name
+  function findPlace() {
+    if (!navigator.geolocation) return;
+    const session = visit;
+    navigator.geolocation.getCurrentPosition(async position => {
+      if (visit !== session) return;
+      try {
+        // Two decimals is about 1 km: enough to name a city, without sending an exact address
+        const { latitude, longitude } = position.coords;
+        const response = await fetch("https://api.bigdatacloud.net/data/reverse-geocode-client" +
+          "?latitude=" + latitude.toFixed(2) + "&longitude=" + longitude.toFixed(2) + "&localityLanguage=en");
+        if (!response.ok) throw new Error(response.status);
+        const data = await response.json();
+        if (visit !== session) return;
+        const city = data.city || data.locality || data.principalSubdivision;
+        const country = data.countryCode
+          ? new Intl.DisplayNames(["en"], { type: "region" }).of(data.countryCode)
+          : data.countryName;
+        place = [city, country].filter(Boolean).join(", ");
+      } catch (err) {
+        console.warn("Could not look up the location:", err);
+      }
+    }, () => {}, { enableHighAccuracy: false, timeout: 15000 });   // if refused, show the time only
+  }
+
+  // Width of one character as a fraction of the font size
+  function charRatio() {
+    const probe = document.createElement("span");
+    probe.textContent = "M".repeat(100);
+    probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre;font:100px 'Courier New',Courier,monospace";
+    document.body.appendChild(probe);
+    const ratio = probe.getBoundingClientRect().width / 10000;
+    probe.remove();
+    return ratio;
+  }
+  const RATIO = charRatio();
+  const ADVANCE = 0.6 + TRACKING;        // room one letter of the picture takes up, in ems (Courier is 0.6 wide)
+  if (document.fonts) {                                                // ready before anything is drawn
+    document.fonts.load("16px 'asciicap type'");
+    document.fonts.load("16px 'asciicap row'");
+  }
+
+  // Letters are sized so the picture fills the width. An uploaded photo can be any shape, so on a computer a
+  // tall one is also kept short enough to leave the buttons in view. (On a phone it always fills the width,
+  // to line up with the buttons.) The height is measured once for each width, so it does not jump about
+  function letterSize(cols, rows) {
+    const across = screenBox.clientWidth;
+    const size = across / (cols * ADVANCE - TRACKING);
+    if (!still || onPhone()) return size;
+    if (across !== fittedWidth) {
+      fittedWidth = across;
+      tallest = Math.max(300, innerHeight * 0.66);
+    }
+    return Math.min(size, tallest / (rows * LINE_HEIGHT));
+  }
+
+  // Draws the camera, or the uploaded photo, as letters
+  function render() {
+    const vw = still ? still.width : video.videoWidth, vh = still ? still.height : video.videoHeight;
+    if (!vw || !vh) return;
+
+    const cols = Number(detail.value);
+    // Characters are taller than wide, so use fewer rows to keep faces in proportion
+    const rows = Math.max(1, Math.round(cols * (vh / vw) * (ADVANCE / LINE_HEIGHT)));
+    if (canvas.width !== cols || canvas.height !== rows) {
+      canvas.width = cols;
+      canvas.height = rows;
+    }
+
+    // The front camera is drawn mirrored, like a selfie camera. The back one and uploads show things as they are
+    if (still || facing === "environment") ctx.setTransform(1, 0, 0, 1, 0, 0);
+    else ctx.setTransform(-1, 0, 0, 1, cols, 0);
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(still || video, 0, 0, cols, rows);
+    const px = ctx.getImageData(0, 0, cols, rows).data;
+
+    const lum = new Uint8Array(cols * rows);
+    const histogram = new Uint32Array(256);
+    for (let i = 0; i < lum.length; i++) {
+      const p = i * 4;
+      lum[i] = 0.2126 * px[p] + 0.7152 * px[p + 1] + 0.0722 * px[p + 2];
+      histogram[lum[i]]++;
+    }
+
+    // Auto contrast: ignore the darkest and brightest 2%, and ease changes to avoid flicker.
+    // An uploaded photo holds still, so it takes its levels at once and leaves the camera's alone
+    const cut = lum.length * 0.02;
+    let lo = 0, hi = 255;
+    for (let n = 0; lo < 255 && (n += histogram[lo]) <= cut; lo++);
+    for (let n = 0; hi > 0 && (n += histogram[hi]) <= cut; hi--);
+    if (!still) {
+      lo = low += (lo - low) * 0.15;
+      hi = high += (hi - high) * 0.15;
+    }
+    const range = Math.max(60, hi - lo);
+
+    let text = "";
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const v = Math.min(1, Math.max(0, (lum[y * cols + x] - lo) / range));
+        text += RAMP[Math.round((1 - v) * (RAMP.length - 1))];
+      }
+      if (y < rows - 1) text += "\n";
+    }
+
+    // On screen, the timestamp and place sit under the picture
+    const now = new Date();
+    out.className = "live";
+    out.style.fontSize = letterSize(cols, rows) + "px";
+    current = text;
+    if (out.textContent !== text) out.textContent = text;      // an upload rarely changes
+    const stamp = dateText(now) + "  " + timeText(now) + "\n" + place;
+    if (caption.textContent !== stamp) caption.textContent = stamp;
+    if (recorder) paintClip(current, now, place);
+    updateButtons();
+  }
+
+  function loop(time) {
+    frameId = requestAnimationFrame(loop);
+    if (holding || time - lastFrame < FRAME_MS) return;
+    lastFrame = time;
+    if (!switching) render();
+    else if (recorder) paintClip(current, new Date(), place);   // a recording carries on while cameras change
+  }
+
+  function snapshot() {
+    if (!(stream || still) || !current || busy()) return;
+    const text = current, when = new Date(), where = place;   // the moment being kept
+
+    holding = true;                       // keep the photo on screen while the name is typed
+    askName("View photo", name => {
+      making = true;
+      status.textContent = "Making your photo...";
+      // A big picture takes a phone a moment, so let the name box close and that line show first
+      setTimeout(() => makePhoto(PHOTO_WIDTH, text, when, where, name), 50);
+    });
+  }
+
+  function makePhoto(width, text, when, where, name) {
+    const failed = () => {
+      if (width > SAFE_PHOTO) return makePhoto(SAFE_PHOTO, text, when, where, name);
+      making = false;
+      status.textContent = "Could not make the photo. Please try again.";
+      updateButtons();
+    };
+    try {
+      makeSheet(photo, width, text, name, PHOTO_PIXELS)(text, when, where);
+      photo.toBlob(blob => {
+        if (!blob) return failed();
+        makeStoryPhoto(tall => {
+          making = false;
+          status.textContent = "";
+          const entry = { art: text, name, taken: dateText(when) + "T" + timeText(when), where };
+          keep(blob, fileName(when, "png"), tall, entry);
+        });
+        photo.width = photo.height = 0;      // hand the memory back
+      }, "image/png");
+    } catch (err) {
+      console.warn("Could not make a photo " + width + " wide:", err);
+      failed();
+    }
+  }
+
+  // ---- Viewing and saving. The view opens over this page, so the page never reloads ----
+
+  const onPhone = () => matchMedia("(pointer: coarse)").matches;
+
+  // tall is a photo's 9:16 copy for Share, if there is one. (A phone's clip is filmed that shape)
+  // entry is what Add to feed sends. Only photos have one
+  function keep(blob, name, tall, entry) {
+    if (made) URL.revokeObjectURL(made.url);
+    const asFile = (data, called) => new File([data], called, { type: data.type.split(";")[0] });
+    const file = asFile(blob, name);
+    const isClip = file.type.startsWith("video/");
+    const insta = tall ? asFile(tall, name.replace(/\.png$/, "-instagram.jpg")) : file;
+    made = { file, url: URL.createObjectURL(file), isClip, insta, entry, sent: "" };
+    lastButton.textContent = isClip ? "View clip" : "View photo";
+    show();
+  }
+
+  // ---- Instagram ----
+  // A website can't post to Instagram itself. It can hand the file to the phone's share menu,
+  // where the visitor chooses Instagram.
+
+  const canShareFiles = () => onPhone() && !!navigator.canShare;     // where Share can appear
+
+  // Share sends something 9:16, the shape of a Story, with the printout in the middle: a Story shows
+  // all of it, and a Post cropped to 4:5 still keeps it. For a photo that is a copy, made ahead of
+  // time because phones only open the share menu straight from a tap. Clips are filmed that shape.
+  function drawStoryPage(page, sheet) {
+    const g = page.getContext("2d");
+    const u = page.width / 1080;       // sizes below are for a 1080 x 1920 page
+    centre(g, page, sheet, 1000 * u, 1300 * u);
+  }
+
+  // Draw a sheet in the middle of a white page, as large as fits the room given
+  function centre(g, page, sheet, roomW, roomH) {
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, page.width, page.height);
+    const scale = Math.min(roomW / sheet.width, roomH / sheet.height);
+    const w = sheet.width * scale, h = sheet.height * scale;
+    g.imageSmoothingQuality = "high";
+    g.drawImage(sheet, (page.width - w) / 2, (page.height - h) / 2, w, h);
+  }
+
+  // Photos get twice Story size, so the lettering stays sharp. Calls next with a JPEG, or with
+  // nothing where there is no Share button or the copy cannot be made
+  function makeStoryPhoto(next) {
+    if (!canShareFiles()) return next(null);
+    const page = document.createElement("canvas");
+    const done = blob => { page.width = page.height = 0; next(blob); };
+    try {
+      page.width = 2160;
+      page.height = 3840;
+      drawStoryPage(page, photo);
+      page.toBlob(done, "image/jpeg", 0.92);
+    } catch (err) {
+      console.warn("Could not make a Story-sized photo:", err);
+      done(null);
+    }
+  }
+
+  // Instagram takes pictures and MP4 video, but not the WebM clips some browsers record
+  const canInsta = () => canShareFiles() && made.insta.type !== "video/webm" &&
+    navigator.canShare({ files: [made.insta] });
+
+  async function shareToInstagram() {
+    try {
+      await navigator.share({ files: [made.insta] });
+    } catch (err) {
+      if (err.name === "AbortError" || err.name === "InvalidStateError") return;     // dismissed, or already open
+      instaHint.textContent = "The share menu did not open. Save it, then add it from Instagram.";
+    }
+  }
+
+  function show() {
+    if (!made || viewer.open) return;
+    viewing = made;
+    shot.hidden = made.isClip;
+    reel.hidden = !made.isClip;
+    shot.alt = "Your ASCII photo";
+    saveButton.hidden = false;
+    const insta = canInsta();
+    instaButton.hidden = instaHint.hidden = !insta;
+    instaHint.textContent = instaText;
+    holdHint.hidden = insta || made.isClip || !onPhone();      // one saving hint at a time
+    drawAdd();
+    if (made.isClip) { reel.src = made.url; reel.play().catch(() => {}); }
+    else shot.src = made.url;
+    openViewer();
+  }
+
+  function openViewer() {
+    history.pushState({ viewer: true }, "");   // so the phone's Back gesture closes the view, not the site
+    viewer.showModal();
+    updateButtons();
+  }
+
+  // Phones get the share sheet, which offers Save Image or Save Video. Computers get a download.
+  async function save() {
+    const { file, url } = made;
+    if (onPhone() && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+        return;
+      } catch (err) {
+        if (err.name === "AbortError") return;     // the share sheet was dismissed
+      }
+    }
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = file.name;
+    link.target = "_blank";                        // never replace this page
+    viewer.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
+  // ---- The feed. Photos only, posted when the visitor asks. Untick one in the Google Sheet to remove it ----
+
+  // The Add to feed button and the line about it
+  function drawAdd() {
+    const offer = !!FEED_URL && !!viewing.entry;
+    addButton.hidden = addHint.hidden = !offer;
+    viewerButtons.classList.toggle("four", offer && !instaButton.hidden);
+    if (!offer) return;
+    const { sent, entry } = viewing;
+    const done = sent === "waiting" || sent === "shown";
+    addButton.disabled = done || sent === "sending";
+    addButton.textContent = sent === "shown" ? "Added" : sent === "waiting" ? "Sent" : "Add to feed";
+    const parts = ["this photo", entry.name && "your name", entry.where && "your city"].filter(Boolean);
+    const last = parts.pop();
+    addHint.textContent = {
+      "": "Add to feed posts " + (parts.length ? parts.join(", ") + " and " + last : last) +
+          " publicly on this page.",
+      sending: "Sending...",
+      waiting: "It will appear on this page once approved.",
+      shown: "It is in [ recent captures ] now.",
+      failed: "That did not go through. Please try again."
+    }[sent];
+  }
+
+  async function addToFeed() {
+    const item = made;
+    if (!item || !item.entry || (item.sent && item.sent !== "failed")) return;
+    const update = state => {
+      item.sent = state;
+      if (viewer.open && viewing === item) drawAdd();
+    };
+    update("sending");
+    try {
+      // Plain text keeps this a simple request, the kind a Google script can accept
+      const response = await fetch(FEED_URL, {
+        method: "POST", credentials: "omit",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(item.entry)
+      });
+      const answer = await response.json();
+      if (!answer.ok) throw new Error("The sheet did not take it");
+      update(answer.shown ? "shown" : "waiting");
+      if (answer.shown) loadFeed();
+    } catch (err) {
+      console.warn("Could not add to the feed:", err);
+      update("failed");
+    }
+  }
+
+  // Check what came back before drawing it: a photo is lines of the ramp's characters, all one length
+  function readEntry(data) {
+    const art = String(data.art), lines = art.split("\n"), wide = lines[0].length;
+    const when = new Date(data.taken);
+    if (wide < 20 || wide > 200 || lines.length < 5 || lines.length > 250 || isNaN(when) ||
+        !lines.every(line => line.length === wide && [...line].every(letter => RAMP.includes(letter)))) return null;
+    return { art, when, name: String(data.name || "").slice(0, 40), where: String(data.where || "").slice(0, 80) };
+  }
+
+  const describe = entry => "ASCII photo" + (entry.name ? " of " + entry.name : "") + ", " +
+    dateText(entry.when) + (entry.where ? ", " + entry.where : "");
+
+  // A feed photo is drawn as a printout, the same way as your own
+  const drawEntry = (page, width, entry) =>
+    makeSheet(page, width, entry.art, entry.name)(entry.art, entry.when, entry.where);
+
+  function tile(entry) {
+    const sheet = document.createElement("canvas");
+    drawEntry(sheet, 720, entry);
+    const card = document.createElement("canvas");       // every tile is the same 3:4 shape
+    card.width = 480;
+    card.height = 640;
+    centre(card.getContext("2d"), card, sheet, 456, 616);
+    sheet.width = sheet.height = 0;                      // hand the memory back
+    const open = document.createElement("button");
+    open.type = "button";
+    open.setAttribute("aria-label", describe(entry));
+    open.append(card);
+    open.addEventListener("click", () => showFromFeed(entry));
+    return open;
+  }
+
+  function showFromFeed(entry) {
+    if (busy()) return;
+    viewing = null;
+    const page = document.createElement("canvas");
+    drawEntry(page, 1080, entry);
+    shot.src = page.toDataURL("image/png");
+    page.width = page.height = 0;
+    shot.alt = describe(entry);
+    shot.hidden = false;
+    // Someone else's photo: only Close
+    for (const part of [reel, saveButton, instaButton, instaHint, holdHint, addButton, addHint]) part.hidden = true;
+    viewerButtons.classList.remove("four");
+    openViewer();
+  }
+
+  async function loadFeed() {
+    try {
+      const response = await fetch(FEED_URL, { credentials: "omit" });
+      const entries = (await response.json()).photos.map(readEntry).filter(Boolean).slice(0, FEED_SIZE);
+      if (document.fonts) await document.fonts.load("16px 'asciicap row'").catch(() => {});
+      const tiles = [];
+      for (const entry of entries) {
+        tiles.push(tile(entry));
+        await new Promise(next => setTimeout(next));     // one at a time, so the page never freezes
+      }
+      grid.replaceChildren(...tiles);
+      $("feedEmpty").hidden = entries.length > 0;
+      $("feed").hidden = false;
+    } catch (err) {
+      console.warn("Could not load the feed:", err);
+    }
+  }
+
+  addButton.addEventListener("click", addToFeed);
+  saveButton.addEventListener("click", save);
+  instaButton.addEventListener("click", shareToInstagram);
+  $("close").addEventListener("click", () => viewer.close());
+  lastButton.addEventListener("click", show);
+  viewer.addEventListener("close", () => {
+    reel.pause();
+    if (history.state && history.state.viewer) history.back();
+    updateButtons();
+  });
+  window.addEventListener("popstate", () => {
+    if (viewer.open && !(history.state && history.state.viewer)) viewer.close();
+  });
+  if (history.state && history.state.viewer) history.replaceState(null, "");   // left over from a reload
+
+  // Ask whose printout this is, then hand the name to next()
+  function askName(buttonLabel, next) {
+    pending = next;
+    nameSave.textContent = buttonLabel;
+    nameInput.value = "";
+    status.textContent = "";
+    nameDialog.showModal();
+    updateButtons();
+  }
+
+  const busy = () => nameDialog.open || viewer.open || !!recorder || making;
+
+  function updateButtons() {
+    snapButton.disabled = !current || busy();
+    recordButton.disabled = !current || !!still || busy();     // there is nothing to record in a still photo
+    uploadButton.disabled = busy();
+    lastButton.hidden = !made || !!recorder;
+    lastButton.disabled = making;      // the next one is on its way
+  }
+
+  // ---- The saved printout: the lettering seen on screen, plain dots and lines, cropped to the sheet ----
+
+  const LOGO = document.querySelector(".title span").textContent.split("\n");   // same art as the heading
+  const photo = document.createElement("canvas");
+
+  // Lay out a sheet on the page canvas to suit this portrait. Returns a function that draws onto it.
+  // With onStory, the canvas is a 1080 x 1920 Story page and the sheet sits in the middle of it
+  function makeSheet(page, width, portrait, name, maxPixels, onStory) {
+    const info = name ? [name, ...PRINT_INFO] : PRINT_INFO;
+    const u = width / 1080;                  // sizes below are designed for a 1080 wide sheet
+    const left = 96 * u;                     // left edge of the type, inside the dots and lines
+    const textW = width - 2 * left;
+
+    const first = portrait.split("\n");
+    const portraitH = first.length * LINE_HEIGHT * textW / (first[0].length * ADVANCE);
+    const logoSize = textW * 0.82 / (Math.max(...LOGO.map(line => line.length)) * RATIO);
+    const logoStep = logoSize * 1.15;
+    const infoSize = 19 * u, infoStep = infoSize * 1.4;
+
+    const top = 44 * u;
+    const logoTop = top + portraitH + 36 * u;
+    const infoTop = logoTop + LOGO.length * logoStep + 30 * u;
+    const bottom = infoTop + Math.max(2, info.length) * infoStep + 36 * u;
+    const height = 2 * Math.ceil(bottom / 2);   // video encoders need even numbers
+    if (maxPixels && width * height > maxPixels) {      // too big: lay it out again, narrower
+      const narrower = 2 * Math.floor(width * Math.sqrt(maxPixels / (width * height)) / 2);
+      return makeSheet(page, narrower, portrait, name, maxPixels);
+    }
+
+    page.width = onStory ? 1080 : width;
+    page.height = onStory ? 1920 : height;
+    const g = page.getContext("2d");
+    const atX = (page.width - width) / 2, atY = Math.round((page.height - height) / 2);     // 0, 0 unless onStory
+
+    function type(lines, x, y, size, step, maxWidth, edge) {
+      g.fillStyle = g.strokeStyle = "#000";
+      g.font = size + "px 'Courier New', Courier, monospace";    // same font as the site
+      if (edge) g.lineWidth = edge * size;
+      g.lineJoin = "round";
+      lines.forEach((line, i) => {
+        g.fillText(line, x, y + i * step, maxWidth);
+        if (edge) g.strokeText(line, x, y + i * step, maxWidth);
+      });
+    }
+
+    // Everything that stays put. Drawn once, so each frame of a recording only redraws what changes
+    function paper() {
+      g.fillStyle = "#fff";
+      g.fillRect(0, 0, page.width, page.height);
+      g.translate(atX, atY);      // from here on, everything is placed on the sheet
+
+      // A thin tear line down each side
+      g.fillStyle = "#bbb";
+      g.fillRect(54 * u, 0, 1.5 * u, height);
+      g.fillRect(width - 55.5 * u, 0, 1.5 * u, height);
+
+      // Punched dots down each side, as on printer paper
+      g.fillStyle = "#000";
+      const count = Math.round(height / (0.04 * width));
+      for (let i = 0; i < count; i++) {
+        for (const x of [0.025 * width, 0.975 * width]) {
+          g.beginPath();
+          g.arc(x, (i + 0.5) * height / count, 0.01 * width, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+
+      g.textBaseline = "top";
+      type(LOGO, left, logoTop, logoSize, logoStep, undefined, TITLE_EDGE);
+      type(info, left, infoTop, infoSize, infoStep, textW * 0.45);
+    }
+
+    let drawn = false;
+    return (text, when, where) => {
+      if (!drawn) paper();
+      drawn = true;
+
+      // The portrait. Fit it to its space, even if the Detail setting changes mid-recording
+      g.fillStyle = "#fff";
+      g.fillRect(left - 8 * u, top - 8 * u, textW + 16 * u, portraitH + 20 * u);
+      const lines = text.split("\n");
+      const across = lines[0].length * ADVANCE - TRACKING;           // width of a line, in ems
+      const size = Math.min(textW / across, portraitH / (lines.length * LINE_HEIGHT));
+      const x = left + (textW - across * size) / 2;
+      const spare = portraitH - lines.length * size * LINE_HEIGHT;    // room left over after a camera flip
+      const y = top + (spare > 0.02 * portraitH ? spare / 2 : 0);
+      // A whole line at a time: drawing thousands of single letters per frame made phones stutter
+      g.fillStyle = "#000";
+      g.font = size + "px " + TYPE;
+      const stretch = lines[0].length * ADVANCE * size / g.measureText(lines[0]).width;   // 1 once the font is in
+      lines.forEach((line, row) => {
+        g.setTransform(stretch, 0, 0, 1, atX + x, atY + y + row * size * LINE_HEIGHT);
+        g.fillText(line, 0, 0);
+      });
+      g.setTransform(1, 0, 0, 1, atX, atY);
+
+      // The date, time and place
+      const date = two(when.getMonth() + 1) + "." + two(when.getDate()) + "." + when.getFullYear();
+      const details = ["when: " + date + " " + timeText(when)];
+      if (where) details.push("where: " + where);
+      g.fillStyle = "#fff";
+      g.fillRect(left + textW * 0.47, infoTop - 6 * u, textW * 0.54, 2 * infoStep + 12 * u);
+      type(details, left + textW * 0.48, infoTop, infoSize, infoStep, textW * 0.52);
+    };
+  }
+
+  // A clip asks for the name first, so the video is ready as soon as recording ends
+  function record() {
+    if (!stream || still || !current || busy()) return;
+    if (!window.MediaRecorder || !clip.captureStream) {
+      status.textContent = "This browser cannot record clips.";
+      return;
+    }
+    askName("Record", startClip);
+  }
+
+  // On a phone the clip is the printout on a Story page, ready for Share. It is one video, because
+  // filming a second one alongside would make phones stutter
+  function makeStoryFilm(portrait, name) {
+    makeSheet(clip, 1080, portrait, name);     // first find the sheet's shape, then the width that fits
+    const width = 2 * Math.floor(Math.min(1000, 1300 * clip.width / clip.height) / 2);
+    return makeSheet(clip, width, portrait, name, 0, true);
+  }
+
+  // Record the live printout, carrying the visitor's name, for CLIP_SECONDS
+  function startClip(name) {
+    if (!stream || !current) return;      // the camera stopped while the name was being typed
+
+    const started = new Date();
+
+    // Prefer MP4, which plays in more places; fall back to WebM
+    const type = ["video/mp4;codecs=avc1", "video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm", "video/mp4"]
+      .find(t => MediaRecorder.isTypeSupported(t));
+    const asStory = storyOk && canShareFiles() && String(type).startsWith("video/mp4");
+    const paint = asStory ? makeStoryFilm(current, name) : makeSheet(clip, clipWidth, current, name);
+    paint(current, started, place);
+    const chunks = [];
+    let output, rec;
+    try {
+      output = clip.captureStream(30);
+      const videoBitsPerSecond = clipWidth > SAFE_CLIP ? 16000000 : 8000000;
+      rec = new MediaRecorder(output, { mimeType: type, videoBitsPerSecond });
+      rec.start();
+    } catch (err) {
+      if (output) output.getTracks().forEach(track => track.stop());
+      if (simplify(asStory)) startClip(name);
+      else status.textContent = "Could not start recording: " + err.message;
+      return;
+    }
+    recorder = rec;
+    paintClip = paint;
+
+    rec.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+    rec.onerror = () => {
+      if (rec !== recorder) return;
+      cancelClip();
+      if (simplify(asStory)) startClip(name);
+      else status.textContent = "Recording failed. Please try again.";
+    };
+    rec.onstop = () => {
+      output.getTracks().forEach(track => track.stop());
+      if (rec !== recorder) return;      // cancelled, so throw it away
+      cancelClip();
+      const mime = rec.mimeType || type;
+      status.textContent = "";
+      const result = new Blob(chunks, { type: mime });
+      if (!result.size) {
+        simplify(asStory);
+        status.textContent = "Recording failed. Please try again.";
+        return;
+      }
+      keep(result, fileName(started, mime.includes("mp4") ? "mp4" : "webm"));
+    };
+
+    const began = performance.now();
+    const tick = () => {
+      const left = CLIP_SECONDS - (performance.now() - began) / 1000;
+      if (left > 0) recordButton.textContent = "Recording " + Math.ceil(left) + "s";
+      else if (rec.state === "recording") rec.stop();
+    };
+    countdown = setInterval(tick, 100);
+    status.textContent = "Recording...";
+    tick();
+    updateButtons();
+  }
+
+  // Some devices cannot record some sizes. Step down: off the Story page first, then the smaller size.
+  // Returns false when there is nothing left to give up
+  function simplify(wasStory) {
+    if (wasStory) storyOk = false;
+    else if (clipWidth > SAFE_CLIP) clipWidth = SAFE_CLIP;
+    else return false;
+    return true;
+  }
+
+  // Reset the clip controls. A recorder still running is stopped and its video thrown away.
+  function cancelClip() {
+    const rec = recorder;
+    recorder = null;
+    clearInterval(countdown);
+    recordButton.textContent = "Record 10s";
+    if (rec && rec.state !== "inactive") rec.stop();
+    updateButtons();
+  }
+
+  // Open a camera and play it. Resolves to false if the camera was closed while this was waiting
+  async function connect(facingMode) {
+    const session = visit;
+    const media = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode, width: { ideal: 640 }, height: { ideal: 480 } },
+      audio: false
+    });
+    if (visit !== session) {
+      media.getTracks().forEach(track => track.stop());
+      return false;
+    }
+    stream = media;
+    video.srcObject = media;
+    await video.play();
+    media.getVideoTracks()[0].addEventListener("ended", () => {
+      if (stream === media && !switching) stop("The camera disconnected.");
+    });
+    return visit === session;
+  }
+
+  // Only offer to flip when there is a second camera to flip to
+  async function offerFlip() {
+    const session = visit;
+    let cameras = 2;              // assume so if the browser will not say
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      cameras = devices.filter(device => device.kind === "videoinput").length;
+    } catch (err) {
+      console.warn("Could not count the cameras:", err);
+    }
+    if (visit === session) flipButton.hidden = cameras < 2;
+  }
+
+  // Change between the front and back cameras
+  async function flip() {
+    if (!stream || switching) return;
+    const session = visit, from = facing, to = from === "environment" ? "user" : "environment";
+    switching = true;             // the last picture stays up meanwhile
+    flipButton.disabled = true;
+    if (!recorder) status.textContent = "";
+    stream.getTracks().forEach(track => track.stop());      // many phones run only one camera at a time
+    try {
+      if (await connect({ exact: to })) facing = to;
+    } catch (err) {
+      console.warn("Could not switch cameras:", err);
+      if (visit !== session) return;
+      try {
+        await connect(from);                                // back to the one that worked
+        status.textContent = "Could not switch cameras.";
+      } catch (again) {
+        stop("Could not start the camera: " + again.message);
+      }
+    }
+    if (visit !== session) return;
+    switching = false;
+    flipButton.disabled = false;
+  }
+
+  async function start() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      status.textContent = "Camera unavailable. This page must be opened over https:// in a modern browser.";
+      return;
+    }
+    button.disabled = true;
+    opening++;                     // a photo still being opened is no longer wanted
+    const session = visit;
+    status.textContent = "Waiting for camera permission...";
+    try {
+      if (!await connect(facing)) return;
+      dropUpload();                // the camera takes over from an uploaded photo
+      button.textContent = "Close camera";
+      status.textContent = "";
+      cancelAnimationFrame(frameId);
+      frameId = requestAnimationFrame(loop);
+      findPlace();
+      offerFlip();
+    } catch (err) {
+      if (visit !== session) return;     // given up on, because a photo was uploaded meanwhile
+      const messages = {
+        NotAllowedError: "Camera permission was blocked. Allow it in your browser settings and try again.",
+        NotFoundError: "No camera was found on this device.",
+        NotReadableError: "The camera is busy. Close other apps that are using it and try again."
+      };
+      const message = messages[err.name] || "Could not start the camera: " + err.message;
+      if (still && !stream) status.textContent = message;     // the uploaded photo stays up
+      else stop(message);
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  // Forget the uploaded photo, if there is one, and hand its memory back
+  function dropUpload() {
+    if (still) still.width = still.height = 0;
+    still = null;
+    fittedWidth = 0;
+    out.setAttribute("aria-label", liveLabel);
+  }
+
+  function stop(message) {
+    visit++;
+    switching = false;
+    dropUpload();
+    flipButton.hidden = true;
+    flipButton.disabled = false;
+    cancelAnimationFrame(frameId);
+    current = "";
+    place = "";
+    cancelClip();
+    status.textContent = "";
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    stream = null;
+    video.srcObject = null;
+    out.style.fontSize = "16px";
+    out.className = "";
+    out.textContent = "[ camera is off ]";
+    caption.textContent = "";
+    button.textContent = "Start camera";
+    if (message) status.textContent = message;
+  }
+
+  // ---- Uploading. A photo from the visitor's own device, drawn the way the camera's picture is. It is read
+  // here in the browser and not sent anywhere ----
+
+  // Reads the file into a small canvas: the camera's width, the right way up, on white. The middle is kept
+  // from a picture that is very long or very wide
+  async function shrink(file) {
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    try {
+      await new Promise((done, failed) => {
+        image.onload = done;
+        image.onerror = () => failed(new Error("Not a picture this browser can read"));
+        image.src = url;
+      });
+      const w = image.naturalWidth, h = image.naturalHeight;
+      if (!w || !h) throw new Error("The picture has no size");
+      const keptW = Math.min(w, h * WIDEST), keptH = Math.min(h, w * TALLEST);
+      const width = Math.max(1, Math.min(UPLOAD_WIDTH, Math.round(keptW)));
+      let from = image;
+      // A large photo comes down in two steps, which keeps fine detail from turning into speckle
+      for (const across of [2 * width, width]) {
+        if (across > width && across >= keptW) continue;        // already that small
+        const next = document.createElement("canvas");
+        next.width = across;
+        next.height = Math.max(1, Math.round(across * keptH / keptW));
+        const g = next.getContext("2d");
+        if (across === width) {                  // see-through parts of a picture come out blank
+          g.fillStyle = "#fff";
+          g.fillRect(0, 0, next.width, next.height);
+        }
+        g.imageSmoothingQuality = "high";
+        // The whole of it is drawn, centred, so anything being trimmed falls outside. (Choosing a part of a
+        // turned phone photo to draw has gone wrong in some browsers.)
+        const wide = from === image ? next.width * w / keptW : next.width;
+        const high = from === image ? next.height * h / keptH : next.height;
+        g.drawImage(from, (next.width - wide) / 2, (next.height - high) / 2, wide, high);
+        if (from !== image) from.width = from.height = 0;       // hand the memory back
+        from = next;
+      }
+      return from;
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  // Put an uploaded photo up in place of the camera, ready to Capture
+  async function openPhoto(file) {
+    if (!file || busy()) return;
+    const request = ++opening;
+    status.textContent = "Opening your photo...";
+    let picture;
+    try {
+      picture = await shrink(file);
+    } catch (err) {
+      console.warn("Could not open the photo:", err);
+      if (request === opening && !busy()) status.textContent = "Could not open that file. Try a JPG or PNG photo.";
+      return;
+    }
+    if (request !== opening || busy()) return;      // something else was chosen or started meanwhile
+    stop();                                          // closes the camera if it is on
+    still = picture;
+    out.setAttribute("aria-label", "ASCII view of your uploaded photo");
+    render();
+    frameId = requestAnimationFrame(loop);
+    findPlace();
+    status.textContent = "Press Capture to make your printout.";
+    // A tall photo pushes the buttons down: scroll to them, but never past the top of the picture
+    const below = status.getBoundingClientRect().bottom + 32 - innerHeight;
+    if (below > 0) scrollBy(0, Math.min(below, screenBox.getBoundingClientRect().top - 8));
+  }
+
+  uploadButton.addEventListener("click", () => fileInput.click());
+  fileInput.addEventListener("change", () => {
+    const file = fileInput.files[0];
+    fileInput.value = "";                            // so choosing the same photo again still counts
+    openPhoto(file);
+  });
+
+  // Computers: a photo can also be dragged onto the page. Left alone, the browser would leave the site to show it
+  const draggingFiles = event => !!event.dataTransfer && [...event.dataTransfer.types].includes("Files");
+  window.addEventListener("dragover", event => {
+    if (!draggingFiles(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = busy() ? "none" : "copy";
+    screenBox.classList.toggle("drop", !busy());
+  });
+  window.addEventListener("dragleave", event => {
+    if (!event.relatedTarget) screenBox.classList.remove("drop");     // it left the window
+  });
+  window.addEventListener("drop", event => {
+    if (!draggingFiles(event)) return;
+    event.preventDefault();
+    screenBox.classList.remove("drop");
+    openPhoto(event.dataTransfer.files[0]);
+  });
+
+  button.addEventListener("click", () => stream ? stop() : start());
+  flipButton.addEventListener("click", flip);
+  window.addEventListener("pagehide", () => stop());
+  snapButton.addEventListener("click", snapshot);
+  recordButton.addEventListener("click", record);
+
+  nameForm.addEventListener("submit", event => {
+    if (event.submitter && event.submitter.value === "save" && pending) pending(nameInput.value.trim());
+  });
+  nameDialog.addEventListener("close", () => {
+    pending = null;
+    holding = false;
+    updateButtons();
+  });
+
+  // While a picture is up, the spacebar means "capture", except while a name is being typed
+  document.addEventListener("keydown", event => {
+    if (event.code !== "Space" || !(stream || still) || nameDialog.open || viewer.open) return;
+    event.preventDefault();
+    if (!event.repeat) snapshot();
+  });
+  document.addEventListener("keyup", event => {
+    if (event.code === "Space" && (stream || still) && !nameDialog.open && !viewer.open) event.preventDefault();
+  });
+
+  // Last, once everything the feed draws with is ready
+  if (FEED_URL) {
+    $("feedTerms").hidden = false;
+    loadFeed();
+  }
+})();
+</script>
 </body>
 </html>
