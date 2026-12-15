@@ -133,6 +133,8 @@
 .album.real { grid-template-columns: 1fr; width: min(320px, 68vw); }
 .album.real .media { width: auto; aspect-ratio: auto; }
 .album.real .media img { max-height: none; }
+.album.real.grid { grid-template-columns: 1fr 1fr; width: min(300px, 70vw); }
+.album.real.grid .media img { aspect-ratio: 3 / 4; object-fit: cover; object-position: top; }
 
 /* Day and time chips, typing, reactions */
 .chip-row { display: flex; justify-content: center; margin: 14px 0 4px; }
@@ -241,12 +243,12 @@
     <div class="post-body">
       <p>It’s a Monday afternoon here in Texas, and I’d agreed earlier in the week to hit up my colleague and URL homie, Daria Zvereva. It was about 21:13 in Paris when my “yoooo” landed, and she answered with a photo of her lock screen: the steel back of a watch engraved Live &amp; Prosper, Travis Scott playing underneath. Shawty was working two jobs. I have wanted to do a guest post like this for a while, but I’d ghosted her for six months prior, and she made sure I remembered. Her terms were as such: we do it tomorrow, or we don’t do it. Sometimes you need that.</p>
       <p>For the newcomers: Daria is an architect, curator and researcher who’s actively trying to outgrow the first of those titles. She did almost four years at OMA/AMO, capped off by Countryside: A Place to Live, Not to Leave, which took over some 60 classrooms of Doha’s first boys’ school. Since then it’s been a traveling pavilion for ASICS with CLOUD, mountains of soil and rock and an off-road track in Milan, Gucci’s architectural identity with SUB in Berlin, and a French visa granted for “international reputation.” When the visa came through, she moved to Paris, and a week later she was working with 2050+ on Re{form}, the John Galliano pop-up for Zara. Her stance is blunt: architecture deals in potential, and she doesn’t believe in potential.</p>
-      <p>She once told me that if you can’t bring an idea to life in 48 hours, don’t share it, and she held me to it. Transcribing audio is tedious, so we kept it all in text: two days of back-and-forth between her evenings and my meetings. We got into faking fame, invisible bridges, natural selection and why she stopped playing architecture. Here’s how it went down, message by message.</p>
+      <p>She once told me that if you can’t bring an idea to life in 48 hours, don’t share it, and she held me to it. Transcribing audio is tedious, so we kept it all in text: two days of back-and-forth between her evenings and my meetings, then two more rounds once she was on the road. We got into faking fame, invisible bridges, natural selection, why she stopped playing architecture, cloud rap and whether celebrity art bears any fruit. Here’s how it went down, message by message.</p>
 
       <p class="chat-key">
         <span><span class="swatch out" aria-hidden="true"></span>Corri Greene</span>
         <span><span class="swatch in" aria-hidden="true"></span>Daria Zvereva</span>
-        <span>Times are Austin time. Paris is seven hours ahead.</span>
+        <span>Times are Austin time. Paris is seven hours ahead; by December 15 Daria is in Beijing, 14 hours ahead.</span>
       </p>
 
       <div class="chat" id="chat" aria-label="The conversation">
@@ -292,13 +294,13 @@
           </div>
           <button id="next" type="button">Next<span class="long"> message</span></button>
           <button id="all" type="button">Show all</button>
-          <span class="count" id="count">0 of 144</span>
+          <span class="count" id="count">0 of 326</span>
         </div>
       </div>
 
       <h2 id="playlist">Playlist</h2>
       <div class="playlist" id="playlist-block">
-        <p class="pl-about"><a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX" target="_blank" rel="noopener">Digital Dash Archive</a>, a playlist by ohmadash: <span class="pl-length">21 songs, 1 hr 17 min</span>. Choose a song and it plays here.</p>
+        <p class="pl-about">Daria made <a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX" target="_blank" rel="noopener">Digital Dash Archive</a> for you, from what she was playing while we talked: <span class="pl-length">21 songs, 1 hr 17 min</span>. Choose a song and it plays here.</p>
         <div class="pl-player"><span class="pl-wait">Loading the Spotify player…</span></div>
         <ol class="pl-tracks" aria-label="Songs"></ol>
         <button class="pl-more" type="button" aria-expanded="false">Show all 21 songs »</button>
@@ -327,7 +329,7 @@
     </div>
 
     <div class="post-footer">
-      Conducted over WhatsApp, November 30 to December 1, 2026.
+      Conducted over WhatsApp, November 30 to December 15, 2026.
     </div>
 
     <!-- Newsletter signup: paste the signup block from post006.html here and set data-source="post007". -->
@@ -366,11 +368,41 @@ const MEDIA = {
   vnote2: { src: '../images/post007/vnote-taxi.mp4', poster: '../images/post007/vnote-taxi.jpg' },
   slide1: { src: '../images/post007/slide-1.jpg', w: 1400, h: 644 },
   slide2: { src: '../images/post007/slide-2.jpg', w: 1400, h: 644 },
-  slide3: { src: '../images/post007/slide-3.jpg', w: 1400, h: 644 }
+  slide3: { src: '../images/post007/slide-3.jpg', w: 1400, h: 644 },
+  airport: {src:'../images/post007/airport.jpg', w:720, h:960},
+  mix1: {src:'../images/post007/mix-1.jpg', w:470, h:1024},
+  cover: {src:'../images/post007/cover-reading-room.jpg', w:720, h:1567},
+  mix2: {src:'../images/post007/mix-2.jpg', w:470, h:1024},
+  mix3: {src:'../images/post007/mix-3.jpg', w:470, h:1024},
+  igdm: {src:'../images/post007/ig-dm.jpg', w:720, h:1567},
+  boros: {src:'../images/post007/boros.jpg', w:720, h:1567},
+  ud1: {src:'../images/post007/uddenberg-1.jpg', w:720, h:1567},
+  ud2: {src:'../images/post007/uddenberg-2.jpg', w:720, h:1567},
+  ud3: {src:'../images/post007/uddenberg-3.jpg', w:720, h:1567},
+  ud4: {src:'../images/post007/uddenberg-4.jpg', w:720, h:1567},
+  views: {src:'../images/post007/views.jpg', w:608, h:783},
+  darker: {src:'../images/post007/darker.jpg', w:576, h:1024},
+  clock: {src:'../images/post007/clock.jpg', w:900, h:407},
+  hendrix: {src:'../images/post007/hendrix.jpg', w:720, h:1280},
+  jafa: {src:'../images/post007/jafa.jpg', w:576, h:1024},
+  saved1: {src:'../images/post007/saved-1.jpg', w:720, h:1565},
+  berlin: {src:'../images/post007/berlin-show.jpg', w:720, h:1567},
+  saved2: {src:'../images/post007/saved-2.jpg', w:720, h:1567},
+  saved3: {src:'../images/post007/saved-3.jpg', w:720, h:1567},
+  saved4: {src:'../images/post007/saved-4.jpg', w:720, h:1567},
+  saved5: {src:'../images/post007/saved-5.jpg', w:720, h:1567},
+  saved6: {src:'../images/post007/saved-6.jpg', w:720, h:1567},
+  saved7: {src:'../images/post007/saved-7.jpg', w:720, h:1567},
+  saved8: {src:'../images/post007/saved-8.jpg', w:471, h:1024},
+  saved9: {src:'../images/post007/saved-9.jpg', w:720, h:1567},
+  promo: {src:'../images/post007/promo.mp4', poster:'../images/post007/promo-poster.jpg', w:480, h:640},
+  vnote3: {src:'../images/post007/vnote-corri.mp4', poster:'../images/post007/vnote-corri.jpg'},
+  mixvid: {src:'../images/post007/mix-video.mp4', poster:'../images/post007/mix-video-poster.jpg', w:288, h:640}
 };
 
-const DAYS = ['Monday, November 30', 'Tuesday, December 1', 'Wednesday, December 2'];
-const DATES = ['2026-11-30', '2026-12-01', '2026-12-02'];
+const DAYS = ['Monday, November 30', 'Tuesday, December 1', 'Saturday, December 12', 'Tuesday, December 15'];
+const DATES = ['2026-11-30', '2026-12-01', '2026-12-12', '2026-12-15'];
+const PLACES = [['Paris', 7], ['Paris', 7], ['Paris', 7], ['Beijing', 14]]; /* where Daria is each day, hours ahead of Austin */
 const NAMES = { c: 'Corri', d: 'Daria' };
 
 /* s: c = Corri, d = Daria. d: day index. t: Austin time. r: reply to. re: reaction. md: media. */
@@ -523,7 +555,189 @@ const M = [
 {id:'m141', s:'c', d:1, t:'2:12 PM', x:`if that's cool`},
 {id:'m142', s:'d', d:1, t:'2:13 PM', x:`Of course! Any second`},
 {id:'m143', s:'c', d:1, t:'2:13 PM', x:`im going into another meeting so let me hit you in a bit or tomorrow because it's evening for ya right?`},
-{id:'m144', s:'d', d:1, t:'2:15 PM', x:`No worries\nHit me up anytime and I will answer in my time zone`}
+{id:'m144', s:'d', d:1, t:'2:15 PM', x:`No worries\nHit me up anytime and I will answer in my time zone`},
+{id:'m145', s:'c', d:2, t:'7:56 AM', x:`before I forget: was there anything you wanted to touch on that we didn't already?`},
+{id:'m146', s:'d', d:2, t:'7:56 AM', x:`I was just following your questions`},
+{id:'m147', s:'d', d:2, t:'7:56 AM', x:`I didn't have a pitch to do`},
+{id:'m148', s:'d', d:2, t:'7:57 AM', x:`I'm here 100%`},
+{id:'m149', s:'c', d:2, t:'8:32 AM', x:`actually just finished an essay on the impact of lil b on early internet`},
+{id:'m150', s:'d', d:2, t:'8:32 AM', x:`THAT'S REAL PHD`},
+{id:'m151', s:'d', d:2, t:'8:32 AM', x:`I love music here so so much`},
+{id:'m152', s:'d', d:2, t:'8:32 AM', x:`I have some rap and hip hop music in my language and I think that Travis or Don Toliver could never`},
+{id:'m153', s:'c', d:2, t:'8:34 AM', x:`the more i looked into it the more im convinced academia has failed the music industry. the pioneering of soulja, and lil b has to be studied...`},
+{id:'m154', s:'d', d:2, t:'8:34 AM', link:{title:`Wisdom · MiyaGi & Endspiel, maslo chernogo tmina`, domain:'open.spotify.com', url:'https://open.spotify.com/track/7AaXQWYrq2kTZfgKvz2otH'}, x:`https://open.spotify.com/track/7AaXQWYrq2kTZfgKvz2otH`},
+{id:'m155', s:'d', d:2, t:'8:35 AM', x:`Soulja is real new school\nI am coming from a dancer background and I was dancing hip hop and house before they invented TikTok`},
+{id:'m156', s:'d', d:2, t:'8:35 AM', x:`So it's my roots, and first we did old school and only after Soulja and new school`},
+{id:'m157', s:'d', d:2, t:'8:35 AM', x:`If you know, there is a vocabulary of dance movements`},
+{id:'m158', s:'d', d:2, t:'8:36 AM', x:`Like "new jerk" and all of them`},
+{id:'m159', s:'d', d:2, t:'8:36 AM', x:`So I was a part of a subculture that was actually my real social institution`},
+{id:'m160', s:'d', d:2, t:'8:36 AM', x:`Not school or fam`},
+{id:'m161', s:'d', d:2, t:'8:36 AM', link:{title:`Boom Bap · MiyaGi & Endspiel, TumaniYO`, domain:'open.spotify.com', url:'https://open.spotify.com/track/2VxtN98EvAzPV7RPTNy47I'}, x:`https://open.spotify.com/track/2VxtN98EvAzPV7RPTNy47I\n\nSadly Kanye can't do that`},
+{id:'m162', s:'c', d:2, t:'8:36 AM', x:`bro its funny even with this track you sent it has all the trappings of cloud rap. that clams casino type production. and lil b was one of the first to really fw him before a$ap rocky`},
+{id:'m163', s:'d', d:2, t:'8:37 AM', x:`For me the founder of cloud rap is Yung Lean`},
+{id:'m164', s:'d', d:2, t:'8:37 AM', x:`It was a time when he was more popular than Travis`},
+{id:'m165', s:'c', d:2, t:'8:38 AM', x:`yung lean was definitely a pioneer`},
+{id:'m166', s:'c', d:2, t:'8:38 AM', x:`the vaporwave aesthetic followed very closely in his wake`},
+{id:'m167', s:'c', d:2, t:'8:39 AM', x:`lil b had to pave that way for that irreverent way of rhyming`},
+{id:'m168', s:'d', d:2, t:'8:39 AM', x:`My SoundCloud remembers`},
+{id:'m326', s:'c', d:2, t:'8:39 AM', x:`niggas could not just be freestyling on some abstraction`},
+{id:'m169', s:'c', d:2, t:'8:40 AM', x:`he had to knock down that wall because backpackers and luxury hip-hop was still prominent as hell`},
+{id:'m170', s:'c', d:2, t:'8:40 AM', x:`we must return`},
+{id:'m171', s:'d', d:2, t:'8:41 AM', x:`What do we expect from the genre, and is culture still relevant…`},
+{id:'m172', s:'c', d:2, t:'8:42 AM', x:`all ive ever asked of hip-hop is to tell the truth.\n\nwhat is happening to you and others that most people cant or refuse to see?`},
+{id:'m173', s:'d', d:2, t:'8:42 AM', x:`I think it's a choice`},
+{id:'m174', s:'c', d:2, t:'8:42 AM', x:`in what way?`},
+{id:'m175', s:'d', d:2, t:'8:43 AM', x:`The choice to keep your eyes closed`},
+{id:'m176', s:'d', d:2, t:'8:50 AM', x:`Have you seen the Jay-Z series with Rick Rubin?`},
+{id:'m177', s:'c', d:2, t:'9:07 AM', x:`no`},
+{id:'m178', s:'c', d:2, t:'9:07 AM', x:`i hate both of them lmao`},
+{id:'m179', s:'c', d:2, t:'9:08 AM', x:`rick rubin monetized the culture. and thats all i can say about him`},
+{id:'m180', s:'d', d:2, t:'9:09 AM', x:`Just wanted to say that the last disses I know were done by Clipse (Pusha T to Travis) and this nonsense between Kendrick and Drake\n\nWe don't have problems to express through rap music because there are no real street people anymore\nThere are only fashion icons left\nNo hustlers`},
+{id:'m181', s:'d', d:2, t:'10:33 AM', x:`Actually I will pull together things I'm listening to and was listening to when talking to you!`},
+{id:'m182', s:'d', d:2, t:'10:33 AM', x:`For your readers`},
+{id:'m183', s:'d', d:2, t:'10:33 AM', x:`Exclusive`},
+{id:'m184', s:'d', d:2, t:'10:45 AM', link:{title:`Digital Dash Archive · Playlist · ohmadash`, domain:'open.spotify.com', url:'https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX', local:'#playlist'}},
+{id:'m185', s:'d', d:2, t:'10:45 AM', x:`Will mix real quick`},
+{id:'m186', s:'c', d:2, t:'2:17 PM', x:`OH THIS IS SIIIIIICK`},
+{id:'m187', s:'c', d:2, t:'2:18 PM', x:`thoughts on this?`},
+{id:'m188', s:'d', d:2, t:'2:18 PM', x:`In the airport mixing`},
+{id:'m189', s:'c', d:2, t:'2:18 PM', md:{type:'video', key:'promo', shape:'tall', dur:'0:30', desc:`Corri's promo for this post: the page scrolling on a phone, with captions`}},
+{id:'m190', s:'d', d:2, t:'2:19 PM', x:`WOWOWOWOWOWOOWOWOW`},
+{id:'m191', s:'c', d:2, t:'2:23 PM', md:{type:'vnote', key:'vnote3', dur:'0:15'}},
+{id:'m192', s:'d', d:2, t:'2:23 PM', x:`WE TRY WE DO WE CONQUER`},
+{id:'m193', s:'d', d:2, t:'2:24 PM', x:`What a dream!!!!!`},
+{id:'m194', s:'d', d:2, t:'2:24 PM', md:{type:'photo', key:'airport', shape:'tall', desc:`Her suitcase at gate K39 in Paris, wrapped in JUICE, COZEK, CAPTEK and SPACER lettering`}, x:`Hello from airport!!!`},
+{id:'m195', s:'d', d:2, t:'2:25 PM', x:`Doing the mixtape\nWill need you to hear it later, every change of track is custom`},
+{id:'m196', s:'d', d:2, t:'2:25 PM', md:{type:'photo', key:'mix1', shape:'tall', desc:`The playlist in Spotify's mix view, the custom transitions between songs circled`}},
+{id:'m197', s:'c', d:2, t:'2:34 PM', x:`MADMANNNNN`},
+{id:'m198', s:'c', d:2, t:'2:34 PM', x:`WTF`},
+{id:'m199', s:'c', d:2, t:'2:34 PM', x:`WE IN A FLOW STATE`},
+{id:'m200', s:'d', d:2, t:'2:35 PM', x:`I think it's so special`},
+{id:'m201', s:'d', d:2, t:'2:41 PM', md:{type:'video', key:'mixvid', shape:'tall', dur:'0:36', desc:`A screen recording of Daria shaping a custom crossfade in Spotify's mix editor`}},
+{id:'m202', s:'d', d:2, t:'3:26 PM', md:{type:'photo', key:'cover', shape:'tall', desc:`The playlist's cover: a READING ROOM sign in Arabic and English`}, x:`Mix is done, boarding is in 9 min))) you can select anything you want for the cover or the name`},
+{id:'m203', s:'d', d:2, t:'3:27 PM', md:{type:'photo', key:'mix2', shape:'tall', desc:`The mix's first transitions, Custom, Wave and Fade, circled`}, x:`Please let me know what you see here`},
+{id:'m204', s:'c', d:3, t:'7:46 AM', x:`I'm adding the playlist function to the site then i think we should be good to goooo`},
+{id:'m205', s:'d', d:3, t:'7:46 AM', x:`YOOOOOOO`},
+{id:'m206', s:'d', d:3, t:'7:46 AM', x:`YOU ARE THE WIZARD!`},
+{id:'m207', s:'d', d:3, t:'7:49 AM', x:`Was polishing it yesterday during the flight from Hong Kong to Beijing`},
+{id:'m208', s:'d', d:3, t:'7:49 AM', md:{type:'photo', key:'mix3', shape:'tall', desc:`Custom transitions circled between Zombies, Let's Get Back and California Girls`}},
+{id:'m209', s:'d', d:3, t:'7:49 AM', x:`Let me know your reaction to those\nDon't shuffle them`},
+{id:'m210', s:'c', d:3, t:'8:58 AM', x:`fashooo gonna check it now`},
+{id:'m211', s:'d', d:3, t:'8:58 AM', x:`🗡️`},
+{id:'m212', s:'c', d:3, t:'9:03 AM', x:`yooo what did you think of bianca censori's new piece?`},
+{id:'m213', s:'d', d:3, t:'9:03 AM', x:`I asked you on Instagram!`},
+{id:'m214', s:'d', d:3, t:'9:04 AM', md:{type:'photo', key:'igdm', shape:'tall', desc:`Her Instagram DM to Corri: "Let's do iconic shit," then a clip of Bianca Censori's robot and "Thoughts?"`}},
+{id:'m215', s:'c', d:3, t:'9:04 AM', x:`hahaha didnt even peep`},
+{id:'m216', s:'c', d:3, t:'9:04 AM', x:`i think its wonderful`},
+{id:'m217', s:'d', d:3, t:'9:04 AM', x:`I think between her monetising modern art and culture and Rick Rubin, I choose Rick Rubin, because he at least leaves us with the greatest music legacy, dedicating his life to it`},
+{id:'m218', s:'d', d:3, t:'9:04 AM', x:`Sorry I'm not romantic`},
+{id:'m219', s:'c', d:3, t:'9:05 AM', x:`its a beautiful interrogation of performance, automation, sexualization and commodity`},
+{id:'m220', s:'d', d:3, t:'9:05 AM', x:`Sometimes it feels like a girl will go far to not sit at the desk at the arch office`},
+{id:'m221', s:'c', d:3, t:'9:05 AM', x:`she is defined by the public rather than herself and that's what's so good`},
+{id:'m222', s:'c', d:3, t:'9:06 AM', x:`rick rubin is just a white man`},
+{id:'m223', s:'c', d:3, t:'9:06 AM', x:`his cultural output is zero. people just like nigga aesthetics when its in a white package`},
+{id:'m224', s:'c', d:3, t:'9:07 AM', x:`but thats just me tho`},
+{id:'m225', s:'d', d:3, t:'9:07 AM', x:`I thought he had done the work`},
+{id:'m226', s:'d', d:3, t:'9:07 AM', x:`Maybe I'm wrong`},
+{id:'m227', s:'c', d:3, t:'9:08 AM', x:`he does the same work all white men do in production work`},
+{id:'m228', s:'c', d:3, t:'9:08 AM', x:`which is give access`},
+{id:'m229', s:'d', d:3, t:'9:08 AM', x:`In terms of Bianca, I always think that Ye has done the work`},
+{id:'m230', s:'c', d:3, t:'9:08 AM', x:`this is true`},
+{id:'m231', s:'c', d:3, t:'9:08 AM', x:`he gave her access`},
+{id:'m232', s:'c', d:3, t:'9:09 AM', x:`but kim had the same access with 0 vision`},
+{id:'m233', s:'d', d:3, t:'9:09 AM', x:`No no\nHe molded her`},
+{id:'m234', s:'d', d:3, t:'9:10 AM', x:`Kim has a legendary mother in my opinion`},
+{id:'m235', s:'d', d:3, t:'9:10 AM', x:`He molded the figure`},
+{id:'m236', s:'d', d:3, t:'9:10 AM', x:`That's why I respect him`},
+{id:'m237', s:'d', d:3, t:'9:10 AM', x:`Not her`},
+{id:'m238', s:'c', d:3, t:'9:10 AM', x:`kim or bianca?`},
+{id:'m239', s:'d', d:3, t:'9:10 AM', x:`Ye molded Bianca`},
+{id:'m240', s:'c', d:3, t:'9:10 AM', x:`because bianca was already doing architecture well before ye`},
+{id:'m241', s:'d', d:3, t:'9:10 AM', x:`It's his love language I think`},
+{id:'m242', s:'d', d:3, t:'9:10 AM', x:`Well?`},
+{id:'m243', s:'d', d:3, t:'9:10 AM', x:`Like WELL?`},
+{id:'m244', s:'d', d:3, t:'9:10 AM', x:`I don't think it's well`},
+{id:'m245', s:'c', d:3, t:'9:10 AM', x:`i meant in terms of time`},
+{id:'m246', s:'c', d:3, t:'9:10 AM', x:`i have no comment on the quality hahahaha`},
+{id:'m247', s:'d', d:3, t:'9:11 AM', x:`Why then well?`},
+{id:'m248', s:'d', d:3, t:'9:11 AM', x:`Doing arch well is sometimes something lacking in big offices`},
+{id:'m249', s:'d', d:3, t:'9:11 AM', x:`Cannot say that about her`},
+{id:'m250', s:'d', d:3, t:'9:15 AM', x:`Of course I'm not the one to judge about arch levels`},
+{id:'m251', s:'d', d:3, t:'9:15 AM', x:`But I always appreciate the thinking behind it`},
+{id:'m252', s:'d', d:3, t:'9:16 AM', x:`And I would rather be challenged than pleased when it comes to architecture or art`},
+{id:'m253', s:'d', d:3, t:'9:16 AM', x:`I don't feel either way`},
+{id:'m254', s:'d', d:3, t:'9:16 AM', x:`I see the image, I swipe the image, I see the next image\nWhy should I stay`},
+{id:'m255', s:'c', d:3, t:'9:18 AM', x:`im not versed enough in architecture to speak on her work one way or the other`},
+{id:'m256', s:'c', d:3, t:'9:19 AM', x:`but what i will say is that she is effective at eliciting a reaction`},
+{id:'m257', s:'c', d:3, t:'9:19 AM', x:`activating the public and sparking emotion and conversation are all that i ask of art`},
+{id:'m258', s:'c', d:3, t:'9:19 AM', x:`and to be true`},
+{id:'m259', s:'c', d:3, t:'9:20 AM', x:`what are we all if not folks expected to perform? suspended strings of our own design (responsibility) we search for our own geppetto (job, spouse, meaning) to which we dance and perform`},
+{id:'m260', s:'c', d:3, t:'9:22 AM', x:`i think people's idea of what an artist is blinds them. bianca does not look or act like an Artist with the capital A…she's very internet and nouveau riche…tacky but she leans into it and it makes the work earnest and very good`},
+{id:'m261', s:'c', d:3, t:'9:22 AM', x:`but thats just me`},
+{id:'m262', s:'d', d:3, t:'9:23 AM', x:`I don't judge, but you know I'm eager to learn\nAnd so far I feel I have a right to choose from whom I can learn`},
+{id:'m263', s:'c', d:3, t:'9:23 AM', x:`barrrr`},
+{id:'m264', s:'d', d:3, t:'9:23 AM', x:`That's why I go to galleries, small and big, and support independent artists as well as paying for institutional art`},
+{id:'m265', s:'d', d:3, t:'9:23 AM', x:`I think we always need to remember that we have a choice`},
+{id:'m266', s:'d', d:3, t:'9:24 AM', x:`And thinking that Bianca-type art is the only choice, this is what scares me\nLike if it's our present and our future`},
+{id:'m267', s:'d', d:3, t:'9:25 AM', x:`Since when did we start hating women who are married to a rich man for having art galleries or doing art, but we cheer the same kind of relationship`},
+{id:'m268', s:'d', d:3, t:'9:25 AM', x:`Why then did people hate Kylie walking the VS show so hard and desperate`},
+{id:'m269', s:'d', d:3, t:'9:26 AM', md:{type:'photo', key:'boros', shape:'tall', desc:`Anna Uddenberg's sculpture in the Boros Collection's Berlin bunker`}, x:`If we are talking seriously then the problem for me is copying`},
+{id:'m270', s:'d', d:3, t:'9:29 AM', md:{type:'album', grid:true, items:[{key:'ud1', desc:`The Boros Collection's post on Anna Uddenberg`}, {key:'ud2', desc:`Anna Uddenberg, WHITE NOISE (401 - Unauthorized)`}, {key:'ud3', desc:`Anna Uddenberg, WHITE NOISE (HUMAN RESOURCES), at Art Basel`}, {key:'ud4', desc:`Anna Uddenberg, PREMIUM ECONOMY, at Kunsthalle Mannheim`}]}},
+{id:'m271', s:'c', d:3, t:'9:29 AM', x:`these are the points that im trying to make. people's reaction to bianca seems to be rooted in how she looks and who shes married to. celebrity and provenance have always been intertwined with art this is nothing new.`},
+{id:'m272', s:'c', d:3, t:'9:29 AM', x:`bianca is just the newest in the line of provocateurs`},
+{id:'m273', s:'d', d:3, t:'9:32 AM', x:`Because they wouldn't know her otherwise`},
+{id:'m274', s:'c', d:3, t:'9:32 AM', x:`that can be said for almost anyone`},
+{id:'m275', s:'d', d:3, t:'9:33 AM', x:`I still believe it's not her job or ideas`},
+{id:'m276', s:'c', d:3, t:'9:33 AM', x:`we dont live in a meritocracy`},
+{id:'m277', s:'d', d:3, t:'9:33 AM', x:`You are known for your work`},
+{id:'m278', s:'d', d:3, t:'9:33 AM', x:`She is known for her transformation`},
+{id:'m279', s:'d', d:3, t:'9:33 AM', x:`I think it's the best I can say`},
+{id:'m280', s:'c', d:3, t:'9:33 AM', x:`do you find that one is better than the other?`},
+{id:'m281', s:'d', d:3, t:'9:34 AM', x:`Kim had decades of evolution\nShe did a successful transformation`},
+{id:'m282', s:'d', d:3, t:'9:34 AM', x:`It's different and I always respect the work`},
+{id:'m283', s:'c', d:3, t:'9:35 AM', x:`do you think this sort of celebrity-infused work will bear any fruit?`},
+{id:'m284', s:'c', d:3, t:'9:35 AM', x:`or is it simply a spectacle for the now?`},
+{id:'m285', s:'d', d:3, t:'9:35 AM', x:`Fruits are likes nowadays`},
+{id:'m286', s:'d', d:3, t:'9:35 AM', x:`Until we scroll and swipe`},
+{id:'m287', s:'d', d:3, t:'9:36 AM', x:`Can you imagine curators who are buying and exhibiting Arthur Jafa buying this art?`},
+{id:'m288', s:'c', d:3, t:'9:38 AM', x:`how do you mean?`},
+{id:'m289', s:'d', d:3, t:'9:38 AM', x:`Yes\nWould you place it on the same stage?`},
+{id:'m290', s:'d', d:3, t:'9:40 AM', md:{type:'photo', key:'views', shape:'tall', desc:`A viral clip, "kanye west asks bianca censori's robot to name his next album," at 3.6 million views`}},
+{id:'m291', s:'d', d:3, t:'9:40 AM', x:`3.6\nMillion`},
+{id:'m292', s:'d', d:3, t:'9:40 AM', x:`Isn't that fruitful`},
+{id:'m293', s:'c', d:3, t:'9:41 AM', x:`i would put censori and jafa in the same conversation, yes. both speak on ideas of reclamation of image. both are nebulous figures associated with Ye and his output`},
+{id:'m294', s:'d', d:3, t:'9:42 AM', x:`His art made me cry when I first saw it, not even knowing the name of the artist`},
+{id:'m295', s:'c', d:3, t:'9:42 AM', x:`numbers are almost meaningless now (along with everything else)`},
+{id:'m296', s:'d', d:3, t:'9:42 AM', x:`This art makes me just scroll down`},
+{id:'m297', s:'c', d:3, t:'9:42 AM', x:`do you remember if it was a specific work and if so which one?`},
+{id:'m298', s:'d', d:3, t:'9:42 AM', x:`With the Ultralight Beam song`},
+{id:'m299', s:'d', d:3, t:'9:43 AM', x:`I was just lucky enough to see it because it was screened`},
+{id:'m300', s:'d', d:3, t:'9:43 AM', x:`I didn't know about Arthur Jafa, Love is a message`},
+{id:'m301', s:'c', d:3, t:'9:44 AM', x:`love is the message`},
+{id:'m302', s:'d', d:3, t:'9:44 AM', x:`And the song of this artwork is UB`},
+{id:'m303', s:'c', d:3, t:'9:44 AM', md:{type:'photo', key:'darker', shape:'tall', desc:`Corri's copy of Darker by Arthur Jafa, an i-D special edition`}, x:`Same`},
+{id:'m304', s:'d', d:3, t:'9:45 AM', x:`Oh lucky`},
+{id:'m305', s:'d', d:3, t:'9:46 AM', x:`You know maybe everyone will judge me and our conversation (me in the conversation)`},
+{id:'m306', s:'d', d:3, t:'9:47 AM', x:`So it's ok`},
+{id:'m307', s:'d', d:3, t:'9:47 AM', md:{type:'photo', key:'clock', shape:'wide', desc:`Her world clock: 09:46 in Austin, 23:46 in Beijing`}},
+{id:'m308', s:'d', d:3, t:'9:47 AM', x:`Should we post it today?`},
+{id:'m309', s:'c', d:3, t:'9:47 AM', md:{type:'photo', key:'hendrix', shape:'tall', desc:`An old photo of Little Richard and Jimi Hendrix on stage`}, x:`Hendrix and little Richard`},
+{id:'m310', s:'c', d:3, t:'9:47 AM', md:{type:'photo', key:'jafa', shape:'tall', desc:`Arthur Jafa, smiling and pointing, in a book of Corri's`}},
+{id:'m311', s:'c', d:3, t:'9:47 AM', x:`thats my gooooat`},
+{id:'m312', s:'d', d:3, t:'9:47 AM', x:`I'm dying`},
+{id:'m313', s:'d', d:3, t:'9:47 AM', x:`Addiction`},
+{id:'m314', s:'c', d:3, t:'9:47 AM', x:`to?`},
+{id:'m315', s:'d', d:3, t:'9:48 AM', x:`Him!!!!!`},
+{id:'m316', s:'d', d:3, t:'9:48 AM', md:{type:'photo', key:'saved1', shape:'tall', desc:`Daria's saved posts, including a Numéro Homme cover and a New York Times review of Arthur Jafa's retrospective`}, x:`Saved posts`},
+{id:'m317', s:'d', d:3, t:'9:48 AM', md:{type:'photo', key:'berlin', shape:'tall', desc:`Sprüth Magers announcing a show with Anne Imhof, Arthur Jafa and Jordan Wolfson, Berlin, April to July 2027`}, x:`The only way I step on Berlin land after I left SUB`},
+{id:'m318', s:'d', d:3, t:'9:49 AM', md:{type:'photo', key:'saved2', shape:'tall', desc:`Another page of her saved posts`}, x:`Another scroll of saved images`},
+{id:'m319', s:'c', d:3, t:'9:49 AM', x:`well im gonna end the convo here!!!`},
+{id:'m320', s:'c', d:3, t:'9:50 AM', x:`i wanna add some of this new convo to the posttttt!`},
+{id:'m321', s:'d', d:3, t:'9:50 AM', x:`Oh no`},
+{id:'m322', s:'c', d:3, t:'9:50 AM', x:`one minute!`},
+{id:'m323', s:'d', d:3, t:'9:50 AM', x:`Fuck hahahahahahhaha`},
+{id:'m324', s:'d', d:3, t:'9:51 AM', md:{type:'photo', key:'saved3', shape:'tall', desc:`Saved posts with Arthur Jafa on the covers of Flash Art and Numéro Homme`}, x:`Another saved images with AJ`},
+{id:'m325', s:'d', d:3, t:'9:57 AM', md:{type:'album', grid:true, items:[{key:'saved4', desc:`Saved posts: film stills, interiors and objects`}, {key:'saved5', desc:`A saved 2016 Bazaar shoot with Ye and Kim Kardashian`}, {key:'saved6', desc:`Saved posts: graffiti, A$AP Yams and "Who were the Sarts?"`}, {key:'saved7', desc:`A$AP Rocky's birthday post for A$AP Yams`}, {key:'saved8', desc:`Hypebeast Brasil on the São Paulo pixação artist eneri`}, {key:'saved9', desc:`"Who were the Sarts?": a map of the Achaemenid Empire`}]}}
 ];
 
 /* ---------- Helpers ---------- */
@@ -556,7 +770,7 @@ function minutesOf(day, t) {
   return day * 1440 + h * 60 + mi;
 }
 const pad = n => String(n).padStart(2, '0');
-function parisTime(m) { const x = (m.at + 7 * 60) % 1440; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; }
+function localTime(m) { const x = (m.at + PLACES[m.d][1] * 60) % 1440; return `${pad(Math.floor(x / 60))}:${pad(x % 60)}`; }
 function isoOf(m) { const x = m.at % 1440; return `${DATES[m.d]}T${pad(Math.floor(x / 60))}:${pad(x % 60)}-06:00`; }
 function gapLabel(min) {
   const h = Math.floor(min / 60) + (min % 60 >= 45 ? 1 : 0);
@@ -646,7 +860,7 @@ function mediaHTML(md) {
   }
   if (md.type === 'album') {
     const real = md.items.every(it => MEDIA[it.key] && MEDIA[it.key].src);
-    return `<div class="album${real ? ' real' : ''}">${md.items.map((it, i) => tile(it, !real && i === md.items.length - 1 && md.items.length % 2 ? 'span' : '', 'Photo')).join('')}</div>`;
+    return `<div class="album${real ? ' real' : ''}${real && md.grid ? ' grid' : ''}">${md.items.map((it, i) => tile(it, !real && i === md.items.length - 1 && md.items.length % 2 ? 'span' : '', 'Photo')).join('')}</div>`;
   }
   return '';
 }
@@ -658,7 +872,7 @@ function rowHTML(m) {
     const qt = q.x ? plain(q.x) : 'Photo';
     h += `<button class="quote q-${q.s}" type="button" data-target="${q.id}"><span class="sr">Replying to </span><span class="q-name">${NAMES[q.s]}</span><span class="q-text">${esc(qt)}</span></button>`;
   }
-  if (m.link) h += `<a class="preview" href="${esc(m.link.url)}" target="_blank" rel="noopener"><span class="p-title">${esc(m.link.title)}</span><span class="p-domain">${esc(m.link.domain)}</span></a>`;
+  if (m.link) h += `<a class="preview" href="${esc(m.link.local || m.link.url)}"${m.link.local ? '' : ' target="_blank" rel="noopener"'}><span class="p-title">${esc(m.link.title)}</span><span class="p-domain">${esc(m.link.domain)}</span></a>`;
   if (m.md) h += mediaHTML(m.md);
   const metaW = (out ? 70 : 52) + (m.ed ? 40 : 0);
   if (m.x) h += `<span class="text">${fmt(m.x)}<span class="spacer" style="--meta-w:${metaW}px"></span></span>`;
@@ -714,7 +928,7 @@ function showPinned(m) {
 function markRead() { log.querySelectorAll('.tick:not(.read)').forEach(t => { t.classList.remove('sent'); t.classList.add('read'); }); }
 function setStatus(text) {
   statusEl.classList.toggle('live', !!text);
-  statusEl.textContent = text || (lastMsg ? `In Paris, ${parisTime(lastMsg)}` : 'Paris');
+  statusEl.textContent = text || (lastMsg ? `In ${PLACES[lastMsg.d][0]}, ${localTime(lastMsg)}` : 'Paris');
 }
 function showTyping(on) {
   typingSlot.innerHTML = on ? '<div class="row in"><div class="typing"><i></i><i></i><i></i></div></div>' : '';
