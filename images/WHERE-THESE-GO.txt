@@ -1,0 +1,10 @@
+Post 007: where each file goes in your site's folder (the GitHub repo that runs corricorricorri.com)
+
+post007.html             ->  blog/post007.html
+post007.jpg              ->  images/previews/post007.jpg   (the header photo; also used on the home page)
+post007/  (folder)       ->  images/post007/                (the photos and videos from the chat)
+index-entry-post007.html ->  don't upload; paste its contents at the top of the post list in index.html when you publish
+
+Names are case-sensitive on GitHub Pages: keep everything lowercase, exactly as above.
+Then commit and push. GitHub Pages usually updates within a few minutes.
+Don't upload this note.
