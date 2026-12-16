@@ -213,6 +213,12 @@
 .pl-more { appearance: none; border: 0; background: none; padding: .7rem 0 0; color: var(--accent); font: inherit; font-size: .9375rem; cursor: pointer; }
 .pl-more:hover { text-decoration: underline; text-underline-offset: .2em; }
 .post-body .pl-note { margin: .6rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.post-body .pl-cta { display: inline-flex; align-items: center; gap: .55rem; margin: 0 0 .6rem; padding: .75rem 1.3rem .75rem 1.1rem; border-radius: 999px; background: var(--accent); color: var(--bg); font-size: 1rem; line-height: 1.2; text-decoration: none; }
+.post-body .pl-cta:hover { text-decoration: none; opacity: .9; }
+.post-body .pl-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pl-cta svg { flex: none; }
+.post-body .pl-cta-note { margin: 0 0 1.5rem; color: var(--muted); font-size: .875rem; line-height: 1.6; }
+.pl-trans { display: inline-flex; align-items: center; gap: .35rem; margin: -.3rem 0 .75rem 2.5rem; padding: .1rem .55rem .12rem .45rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); font-size: .75rem; line-height: 1.4; }
 @media (prefers-reduced-motion: reduce) { .pl-eq i { animation: none; height: 70%; } .pl-eq i:nth-child(2) { height: 100%; } }
 
 @media (prefers-reduced-motion: reduce) { .chat *, .chat *::before, .chat *::after { animation: none !important; transition: none !important; } }
@@ -300,12 +306,13 @@
 
       <h2 id="playlist">Playlist</h2>
       <div class="playlist" id="playlist-block">
-        <p class="pl-about">Daria made <a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX" target="_blank" rel="noopener">Digital Dash Archive</a> for you, from what she was playing while we talked: <span class="pl-length">21 songs, 1 hr 17 min</span>. Choose a song and it plays here.</p>
+        <p class="pl-about">Daria mixed <a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX" target="_blank" rel="noopener">Digital Dash Archive</a> for you from what she was playing while we talked: <span class="pl-length">21 songs, 1 hr 16 min</span>. She set the transition between every song herself, so play it in order, with shuffle off.</p>
+        <a class="pl-cta" href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor" opacity=".22"/><path d="M9.5 7.5v9l7-4.5z" fill="currentColor"/></svg>Play the mix on Spotify</a>
+        <p class="pl-cta-note">Her transitions play in the Spotify app on Premium. On a free account, the playlist plays without them.</p>
         <div class="pl-player"><span class="pl-wait">Loading the Spotify player…</span></div>
         <ol class="pl-tracks" aria-label="Songs"></ol>
         <button class="pl-more" type="button" aria-expanded="false">Show all 21 songs »</button>
-        <p class="pl-note">If you’re signed out of Spotify, you’ll hear 30-second previews.</p>
-        <noscript><p><a href="https://open.spotify.com/playlist/1Su3XsxbkYxdX7c7gfPxqX">Listen to Digital Dash Archive on Spotify »</a></p></noscript>
+        <p class="pl-note">Between the songs are the transitions she chose. The player above plays one song at a time, without them. If you’re signed out of Spotify, you’ll hear 30-second previews.</p>
       </div>
 
       <h2>Index</h2>
@@ -1159,6 +1166,10 @@ updatePlay();
 'use strict';
 const TRACKS = [["Money Man (feat. A$AP Rocky, A$AP Nast & Yung Lord)", "A$AP Mob, A$AP Rocky, A$AP NAST, Yung Lord", 212, "0foRpYmPs9PHIAMyXa5bTc"], ["FYBR (First Year Being Rich) (feat. A$AP Twelvyy, A$AP Rocky, A$AP Ant, A$AP Ferg, KEY! & Playboi Carti)", "A$AP Mob, A$AP Twelvyy, A$AP Rocky, A$AP ANT, A$AP Ferg, KEY!, Playboi Carti", 212, "1jNrotshHZUS2wj7MU6Lw9"], ["I'll Take Care of You (feat. Yebba)", "Tyler, The Creator, Yebba", 201, "4waPZF96vX1Oz5pzH6dB0h"], ["B's On The Table (feat. 21 Savage)", "Drake, 21 Savage", 138, "4ygJHbpMGwZknVFaRikdFr"], ["Zombies", "Travis Scott", 254, "6Gj8DibSTKIKn9uu2nEzbp"], ["Let's Get Back", "Don Toliver", 126, "0nYZvrBhLzMN4PC6VMOM1K"], ["California Girls", "Future", 150, "5Rv0O0Bv90IqC97T68zesG"], ["Ok Alright (feat. ScHoolboy Q)", "Travis Scott, ScHoolboy Q", 418, "0MRZ9nMoLc7qQ8Nhovv8C8"], ["Boom Bap", "MiyaGi & Endspiel, TumaniYO", 191, "2VxtN98EvAzPV7RPTNy47I"], ["Call My Bluff", "Pusha T", 168, "1oFYibU1RzB4OKE5iI3SyR"], ["RHYNO (from GTAVI: The Album)", "Travis Scott, Grand Theft Auto VI", 180, "2QrLrUqdSg5njDVEqq5QFp"], ["10 AM IN LAGOS", "Paxslim", 160, "2HYNj3EFcdXWtEK8REIxVR"], ["Sagittarius", "88GLAM", 133, "5cu1GORmCYOnjYbDYt9itn"], ["Green Eyes", "Erykah Badu", 605, "6qvtiA4wQQliK6K7oRdovk"], ["Otis", "JAŸ-Z, Kanye West, Otis Redding", 178, "14I61w6cyYUHiV2n28IYdP"], ["4loko", "z4ne", 134, "7ar8EY3NVcGj2i5vsX2jSM"], ["Put That On My Set (feat. A$AP Rocky & Skepta)", "A$AP Mob, A$AP Rocky, Skepta", 201, "2kwxN1whHc0YR0cBHR5iOi"], ["Rap Saved Me (feat. Quavo)", "21 Savage, Offset, Metro Boomin, Quavo", 258, "0tdCy39PgWN8LFWu34ORn3"], ["Digital Dash", "Drake, Future", 231, "0GR7iJLhj80KD5LkA14ZRn"], ["AND THEN YOU PRAY FOR ME", "Westside Gunn, KayCyy", 212, "4Nw8Ilg95SSAzMWwnBDos0"], ["The Narcissist", "Dean Blunt, Inga Copeland", 247, "5zlrBXbVh4LdCC4Ekj8EtI"]]; /* [title, artists, seconds, Spotify track ID] */
 const SHOWN = 8;
+/* The transition Daria set after each song in Spotify's Mix view (song 1 into 2, and so on). */
+const TRANS = ['Custom', 'Wave', 'Fade', 'Custom', 'Custom', 'Custom', 'Custom', 'Custom', 'Custom', 'Custom', 'Fade', 'Custom', 'Fade', 'Rise', 'Fade', 'Custom', 'Rise', 'Blend', 'Rise', 'Custom'];
+const WAVE = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.5 5v2M4 3v6M6.5 1.5v9M9 3.5v5M11 5v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+const transHTML = i => i < TRACKS.length - 1 && TRANS[i] ? `<span class="pl-trans" title="Transition into the next song">${WAVE}<span class="visually-hidden">Transition: </span>${esc(TRANS[i])}</span>` : '';
 const root = document.getElementById('playlist-block');
 if (!root) return;
 const list = root.querySelector('.pl-tracks'), more = root.querySelector('.pl-more'), mount = root.querySelector('.pl-player');
@@ -1167,7 +1178,7 @@ const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const uriOf = i => 'spotify:track:' + TRACKS[i][3];
 const embedSrc = i => `https://open.spotify.com/embed/track/${TRACKS[i][3]}?utm_source=generator`;
 
-list.innerHTML = TRACKS.map((t, i) => `<li class="pl-track${i >= SHOWN ? ' extra' : ''}"><button class="pl-row" type="button" data-i="${i}"><span class="pl-num" aria-hidden="true"><span class="pl-n">${i + 1}</span><span class="pl-eq"><i></i><i></i><i></i></span></span><span class="pl-main"><span class="pl-title">${esc(t[0])}</span><span class="pl-artist">${esc(t[1])}</span></span><span class="pl-dur" aria-hidden="true">${mmss(t[2])}</span></button></li>`).join('');
+list.innerHTML = TRACKS.map((t, i) => `<li class="pl-track${i >= SHOWN ? ' extra' : ''}"><button class="pl-row" type="button" data-i="${i}"><span class="pl-num" aria-hidden="true"><span class="pl-n">${i + 1}</span><span class="pl-eq"><i></i><i></i><i></i></span></span><span class="pl-main"><span class="pl-title">${esc(t[0])}</span><span class="pl-artist">${esc(t[1])}</span></span><span class="pl-dur" aria-hidden="true">${mmss(t[2])}</span></button>${transHTML(i)}</li>`).join('');
 const label = n => `Show all ${n} songs »`;
 if (TRACKS.length <= SHOWN) more.hidden = true;
 more.addEventListener('click', () => {
