@@ -375,3 +375,12 @@ hr.rule {
   .entry-title { font-size: 1.625rem; }
   .post-title { font-size: 1.625rem; }
 }
+
+/* phone menu: Dark and search sit beside the logo */
+@media (max-width: 560px) {
+  .site-header { position: relative; }
+  .site-nav { gap: clamp(0.6rem, 3.6vw, 1.25rem); font-size: clamp(0.9rem, 4.3vw, 1.05rem); }
+  .theme-toggle, .search-link { position: absolute; top: 1.5rem; height: 2rem; }
+  .theme-toggle { right: 4rem; }
+  .search-link { right: 1.5rem; }
+}
